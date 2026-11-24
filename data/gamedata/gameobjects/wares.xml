@@ -478,6 +478,69 @@ $Id: Wares.xml,v 1.22 2005/11/28 07:43:58 anton Exp $
 		ResourceType= "SPEC_ITEM"
 		VisibleInEncyclopedia	= "false" />
 
+	<Prototype
+		Class		= "Basket"
+		Name		= "item_black_card"
+		Price	= "1190250"
+		Durability	= "10"
+		PriceDispersion      = "0.5"
+		ModelFile	= "black_card"
+		ResourceType= "SPEC_ITEM" />
+
+	<Prototype
+		Class		= "Basket"
+		Name		= "item_blue_card"
+		Price	= "229500"
+		Durability	= "10"
+		PriceDispersion      = "0.5"
+		ModelFile	= "blue_card"
+		ResourceType= "SPEC_ITEM" />
+
+	<Prototype
+		Class		= "Basket"
+		Name		= "item_green_card"
+		Price	= "445000"
+		Durability	= "10"
+		PriceDispersion      = "0.5"
+		ModelFile	= "green_card"
+		ResourceType= "SPEC_ITEM" />
+
+	<Prototype
+		Class		= "Basket"
+		Name		= "item_red_card"
+		Price	= "315000"
+		Durability	= "10"
+		PriceDispersion      = "0.5"
+		ModelFile	= "red_card"
+		ResourceType= "SPEC_ITEM" />
+
+	<Prototype
+		Class		= "Basket"
+		Name		= "item_violet_card"
+		Price	= "121000"
+		Durability	= "10"
+		PriceDispersion      = "0.5"
+		ModelFile	= "violet_card"
+		ResourceType= "SPEC_ITEM" />
+
+	<Prototype
+		Class		= "Basket"
+		Name		= "item_white_card"
+		Price	= "51000"
+		Durability	= "10"
+		PriceDispersion      = "0.5"
+		ModelFile	= "white_card"
+		ResourceType= "SPEC_ITEM" />
+
+	<Prototype
+		Class		= "Basket"
+		Name		= "item_yellow_card"
+		Price	= "89000"
+		Durability	= "10"
+		PriceDispersion      = "0.5"
+		ModelFile	= "yellow_card"
+		ResourceType= "SPEC_ITEM" />
+
 <!-- Ammo -->
 
 	<Prototype
@@ -847,7 +910,7 @@ $Id: Wares.xml,v 1.22 2005/11/28 07:43:58 anton Exp $
 		Price	= "17500"
 		Durability	= "100"
 		PriceDispersion      = "5"
-		ModelFile	= ""
+		ModelFile	= "bp"
 		ResourceType= "ITEM_SIZE_3X3" />
 	
 	<Prototype
@@ -874,7 +937,7 @@ $Id: Wares.xml,v 1.22 2005/11/28 07:43:58 anton Exp $
 		Price	= "8000"
 		Durability	= "100"
 		PriceDispersion      = "5"
-		ModelFile	= ""
+		ModelFile	= "cooler"
 		ResourceType= "ITEM_SIZE_2X2" />
 
 	<Prototype
@@ -883,7 +946,7 @@ $Id: Wares.xml,v 1.22 2005/11/28 07:43:58 anton Exp $
 		Price	= "5000"
 		Durability	= "100"
 		PriceDispersion      = "5"
-		ModelFile	= ""
+		ModelFile	= "cpu"
 		ResourceType= "ITEM_SIZE_2X2" />
 
 	<Prototype
@@ -946,8 +1009,8 @@ $Id: Wares.xml,v 1.22 2005/11/28 07:43:58 anton Exp $
 		Price	= "8500"
 		Durability	= "100"
 		PriceDispersion      = "5"
-		ModelFile	= ""
-		ResourceType= "ITEM_SIZE_2X4" />
+		ModelFile	= "geiger"
+		ResourceType= "ITEM_SIZE_2X3" />
 
 	<Prototype
 		Class		= "Ware"
@@ -964,7 +1027,7 @@ $Id: Wares.xml,v 1.22 2005/11/28 07:43:58 anton Exp $
 		Price	= "12000"
 		Durability	= "100"
 		PriceDispersion      = "5"
-		ModelFile	= ""
+		ModelFile	= "hdd"
 		ResourceType= "ITEM_SIZE_3X2" />
 
 	<Prototype
@@ -1081,7 +1144,7 @@ $Id: Wares.xml,v 1.22 2005/11/28 07:43:58 anton Exp $
 		Price	= "42000"
 		Durability	= "100"
 		PriceDispersion      = "5"
-		ModelFile	= ""
+		ModelFile	= "tetriz"
 		ResourceType= "ITEM_SIZE_2X4" />
 
 	<Prototype
@@ -1364,7 +1427,7 @@ $Id: Wares.xml,v 1.22 2005/11/28 07:43:58 anton Exp $
 		Price	= "14400"
 		Durability	= "100"
 		PriceDispersion      = "5"
-		ModelFile	= ""
+		ModelFile	= "gunpowder"
 		ResourceType= "ITEM_SIZE_2X3" />
 
 <!-- Food Items -->
@@ -1802,7 +1865,7 @@ $Id: Wares.xml,v 1.22 2005/11/28 07:43:58 anton Exp $
 		Price	= "12000"
 		Durability	= "100"
 		PriceDispersion      = "5"
-		ModelFile	= ""
+		ModelFile	= "flashdrive"
 		ResourceType= "ITEM_SIZE_2X2" />
 
 	<Prototype
@@ -1820,7 +1883,7 @@ $Id: Wares.xml,v 1.22 2005/11/28 07:43:58 anton Exp $
 		Price	= "120000"
 		Durability	= "100"
 		PriceDispersion      = "5"
-		ModelFile	= ""
+		ModelFile	= "rozvidka"
 		ResourceType= "ITEM_SIZE_3X2" />
 
 	<Prototype
@@ -1838,8 +1901,35 @@ $Id: Wares.xml,v 1.22 2005/11/28 07:43:58 anton Exp $
 		Price	= "23500"
 		Durability	= "100"
 		PriceDispersion      = "5"
-		ModelFile	= ""
+		ModelFile	= "ssd"
 		ResourceType= "ITEM_SIZE_2X2" />
+
+	<Prototype
+		Class		= "Basket"
+		Name		= "item_bp_doc1"
+		Price	= "1000"
+		Durability	= "100"
+		PriceDispersion      = "5"
+		ModelFile	= "bp_doc1"
+		ResourceType= "SPEC_ITEM" />
+
+	<Prototype
+		Class		= "Basket"
+		Name		= "item_bp_doc2"
+		Price	= "1000"
+		Durability	= "100"
+		PriceDispersion      = "5"
+		ModelFile	= "bp_doc2"
+		ResourceType= "SPEC_ITEM" />
+
+	<Prototype
+		Class		= "Basket"
+		Name		= "item_bp_doc3"
+		Price	= "1000"
+		Durability	= "100"
+		PriceDispersion      = "5"
+		ModelFile	= "bp_doc3"
+		ResourceType= "SPEC_ITEM" />
 
 <!-- Medical Items -->
 
@@ -1984,7 +2074,7 @@ $Id: Wares.xml,v 1.22 2005/11/28 07:43:58 anton Exp $
 		Price	= "9400"
 		Durability	= "100"
 		PriceDispersion      = "5"
-		ModelFile	= ""
+		ModelFile	= "morfie"
 		ResourceType= "ITEM_SIZE_2X2" />
 
 	<Prototype
@@ -2002,7 +2092,7 @@ $Id: Wares.xml,v 1.22 2005/11/28 07:43:58 anton Exp $
 		Price	= "5800"
 		Durability	= "100"
 		PriceDispersion      = "5"
-		ModelFile	= ""
+		ModelFile	= "vazelin"
 		ResourceType= "ITEM_SIZE_2X2" />
 
 	<Prototype
@@ -2011,7 +2101,79 @@ $Id: Wares.xml,v 1.22 2005/11/28 07:43:58 anton Exp $
 		Price	= "10500"
 		Durability	= "100"
 		PriceDispersion      = "5"
-		ModelFile	= ""
+		ModelFile	= "zvezda"
+		ResourceType= "ITEM_SIZE_2X2" />
+
+	<Prototype
+		Class		= "Ware"
+		Name		= "item_adrenaline"
+		Price	= "8050"
+		Durability	= "100"
+		PriceDispersion      = "5"
+		ModelFile	= "adrenaline"
+		ResourceType= "ITEM_SIZE_2X2" />
+
+	<Prototype
+		Class		= "Ware"
+		Name		= "item_etg"
+		Price	= "11150"
+		Durability	= "100"
+		PriceDispersion      = "5"
+		ModelFile	= "etg"
+		ResourceType= "ITEM_SIZE_2X2" />
+
+	<Prototype
+		Class		= "Ware"
+		Name		= "item_obdolbos"
+		Price	= "27565"
+		Durability	= "100"
+		PriceDispersion      = "5"
+		ModelFile	= "obdolbos"
+		ResourceType= "ITEM_SIZE_2X2" />
+
+	<Prototype
+		Class		= "Ware"
+		Name		= "item_propital"
+		Price	= "9890"
+		Durability	= "100"
+		PriceDispersion      = "5"
+		ModelFile	= "propital"
+		ResourceType= "ITEM_SIZE_2X2" />
+
+	<Prototype
+		Class		= "Ware"
+		Name		= "item_sj1"
+		Price	= "8650"
+		Durability	= "100"
+		PriceDispersion      = "5"
+		ModelFile	= "sj1"
+		ResourceType= "ITEM_SIZE_2X2" />
+
+	<Prototype
+		Class		= "Ware"
+		Name		= "item_sj6"
+		Price	= "6895"
+		Durability	= "100"
+		PriceDispersion      = "5"
+		ModelFile	= "sj6"
+		ResourceType= "ITEM_SIZE_2X2" />
+
+	<Prototype
+		Class		= "Ware"
+		Name		= "item_sj12"
+		Price	= "10430"
+		Durability	= "100"
+		PriceDispersion      = "5"
+		ModelFile	= "sj12"
+		ResourceType= "ITEM_SIZE_2X2" />
+
+	<Prototype
+		Class		= "Ware"
+		Name		= "item_zagustin"
+		Price	= "8570"
+		Durability	= "100"
+		PriceDispersion      = "5"
+		ModelFile	= "zagustin"
 		ResourceType= "ITEM_SIZE_2X2" />
 
 <!-- Other Items -->
@@ -2658,7 +2820,7 @@ $Id: Wares.xml,v 1.22 2005/11/28 07:43:58 anton Exp $
 		Price	= "1"
 		Durability	= "1"
 		PriceDispersion      = "0"
-		ModelFile	= "point"
+		ModelFile	= "search_data_doc"
 		VisibleInEncyclopedia	= "false"
 		ResourceType= "SPEC_ITEM" />
 

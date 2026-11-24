@@ -265,14 +265,6 @@ $Id: GameObjects.xml,v 1.60 2005/10/14 06:13:36 anton Exp $
 
 		<Prototype
 			Class		= "Chest"
-			Name		= "documentsChest"
-			ModelFile	= "documents_box"
-			Mass		= "15"
-
-			IntersectionRadius	= "1.7" />
-
-		<Prototype
-			Class		= "Chest"
 			Name		= "medicalbagChest"
 			ModelFile	= "medical_bag"
 			Mass		= "100"

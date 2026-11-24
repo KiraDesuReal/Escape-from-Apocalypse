@@ -71,6 +71,7 @@
 
 			SetVar("PostersCreated", 0)
 			SetVar("FoodItemBoxCreated", 0)
+			SetVar("DocumentItemsCreated", 0)
 
 			SetVar("ShturmanBossEntourageCreated", 0)
 			SetVar("ShturmanBossEntourageDie", 0)
@@ -88,11 +89,9 @@
 			SetVar("BossFrendly", 0)
 			SetVar("KillEnemyShturmanBossReaction", "0")
 
-			SetVar("PlayerBrdm2_MaxDurability", 0)
 			SetVar("PlayerBrdm2_Durability", 0)
-			SetVar("PlayerBrdm2_MaxHp", 0)
 			SetVar("PlayerBrdm2_Hp", 0)
-			SetVar("PlayerBrdm2_Cannon01Reload", 0)
+			SetVar("PlayerBrdm2_Cannon01ReloadNew", 0)
 			SetVar("PlayerBrdm2_ShotsForBarrier", 0)
 			trigger:Deactivate()
 		</script>
@@ -146,13 +145,8 @@
 				SetWeather(0) 
 			end
 
-			SetVar("ShturnanBossBarrier_Tutorial", 0)
-			SetVar("ShturmanBossSpawnElementes_Tutorial", 0)
-			SetVar("ShturmanBoss_PlayerBarrierTutorial", 0)
-			SetVar("ShturmanBoss_ElementalGunTutorial", 0)
 			SetVar("PlayerBrdm2_ElementSelect", "0")
-			SetVar("ShturmanBoss_R_Stellarconduct_Tutorial", 0)
-
+	
 			SetVar("OpenTeleport", 0)
 
 		    trigger:Deactivate()
@@ -312,12 +306,7 @@
 			if ITEM_KEY_GATE_THETOWN_USED then SetVar("item_key_gate_thetown_used", ITEM_KEY_GATE_THETOWN_USED) end
 			if ITEM_KEY_GATE_BUNKER014_USED then SetVar("item_key_gate_bunker014_used", ITEM_KEY_GATE_BUNKER014_USED) end
 
-			if SHTURMANBOSS_BARRIER_TUTORIAL then SetVar("ShturnanBossBarrier_Tutorial", SHTURMANBOSS_BARRIER_TUTORIAL) end
-			if SHTURMANBOSS_SPAWN_ELEMENTES_TUTORIAL then SetVar("ShturmanBossSpawnElementes_Tutorial", SHTURMANBOSS_SPAWN_ELEMENTES_TUTORIAL) end
-			if SHTURMANBOSS_PLAYER_BARRIER_TUTORIAL then SetVar("ShturmanBoss_PlayerBarrierTutorial", SHTURMANBOSS_PLAYER_BARRIER_TUTORIAL) end
-			if SHTURMANBOSS_ELEMENTALGUN_TUTORIAL then SetVar("ShturmanBoss_ElementalGunTutorial", SHTURMANBOSS_ELEMENTALGUN_TUTORIAL) end
 			if PLAYER_BRDM2_ELEMENT_SELECT then SetVar("PlayerBrdm2_ElementSelect", PLAYER_BRDM2_ELEMENT_SELECT) end
-			if SHTURMANBOSS_R_STELLARCONDUCT_TUTORIAL then SetVar("ShturmanBoss_R_Stellarconduct_Tutorial", SHTURMANBOSS_R_STELLARCONDUCT_TUTORIAL) end
 
 			if OPEN_TELEPORT_R5M1_GLOBAL then SetVar("OpenTeleport", OPEN_TELEPORT_R5M1_GLOBAL) end
 
@@ -351,6 +340,7 @@
 			TActivate("CreateMedItems")
 			TActivate("CreateItemsOnSectarianCircle")
 			TActivate("CreateAnanagaItems")
+			TActivate("CreateDocumentsItems")
 
 			TActivate("CreateBossProbability")
 
@@ -4942,7 +4932,7 @@
 			local small_gun_boxY = {0, 0, 0, 0.2, 0.25, 0.687, 0, 0.1, 0, -0.115, 0, 1.27, 0, 0}
 
 			local big_gun_box_black = {"GunBox_11_loc", "GunBox_12_loc", "GunBox_25_loc", "GunBox_30_loc", "GunBox_36_loc"}
-			local big_gun_box_blackY = {0, 0, 0, 1.58, 0}
+			local big_gun_box_blackY = {0.284, 0, 0, 1.58, 0}
 
 			local big_gun_box_green = {"GunBox_2_loc", "GunBox_38_loc"}
 			local big_gun_box_greenY = {0.05, 0}
@@ -5573,11 +5563,11 @@
 	</trigger>
 
 	<trigger Name="CreateAnanagaItems" active="0">
-		<event timeout="3" eventid="GE_TIME_PERIOD" />
+		<event timeout="4" eventid="GE_TIME_PERIOD" />
 		<script>
 			local items = {"item_ananaga", "item_vodka", "item_sausage", "item_water_bottle", "item_beer", "item_apocola", "item_energycan", "item_whiskey", "item_snickers", "item_gorbusha", "item_marrow", "item_milkcan", "item_pashtet", "item_peas", "item_saira", "item_seld", "item_tushonka_small", "item_tushonka", "item_water_metal_bottle", "item_sugar", "item_anechka", "item_kvas", "item_ebelya", "item_kirieshki", "item_keqpotato", "item_juice_orange", "item_juice_apple", "item_cookies", "item_bear_rations", "item_crackers"}
 			local scale = {0.1, 0.1, 0.35, 0.25, 0.1, 0.125, 0.125, 0.15, 0.1, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.15, 0.125, 0.125, 0.15, 0.2, 0.22, 0.25, 0.17, 0.15, 0.3, 0.2, 0.1}
-			local y = {0.298, 0.459, 0, 0, 1.786, 0.01, 2.321, 0.74, 0.959, 0.018, 1.938, 1.846, 2.075, 2.373, 1.015, 1.675, 2.012, 2.11, 2.819, 2.014, 2.425, 2.807, 2.01, 0.326, 0.91, 1.445, 1.972, 1.766, 9.645, 1.56, 0, 1.15, 0, 1.729, 1.602, 2.468, 1.99, 2.31, 0, -0.175, 1.997, 1.621, 1.405, 1.334, 2.798, 1.98, 1.980, 1.204, 1.424, 0.282, 0, 0, -0.024}
+			local y = {0.298, 0.459, 0, 0, 1.786, 0.01, 2.321, 0.74, 0.959, 0.018, 1.938, 1.846, 2.075, 2.373, 1.015, 1.675, 2.012, 2.11, 2.819, 2.014, 2.425, 2.807, 2.01, 0.326, 0.91, 1.445, 1.972, 1.766, 9.645, 1.56, 0, 1.15, 0, 1.743, 1.602, 2.468, 1.99, 2.31, 0, -0.175, 1.997, 1.621, 1.405, 1.334, 2.798, 1.98, 1.980, 1.204, 1.424, 0.282, 0, 0, -0.024}
 			for i=1,53 do
 				if random(100) == 1 then
 					CreateItemModelBox("FoodItemBox"..i, getPos("Ananaga_"..i.."_loc"), getObj("Ananaga_"..i.."_loc"):GetRotation(), "item_ananaga", 0.1, y[i])
@@ -5616,6 +5606,39 @@
 			trigger:IncCount()
 			local count = trigger:GetCount()
 			if GetVar("FoodItemBoxCreated").AsInt > count then
+			return
+			end
+			trigger:Deactivate()
+		</script>
+	</trigger>
+
+	<trigger Name="CreateDocumentsItems" active="0">
+		<event timeout="1" eventid="GE_TIME_PERIOD" />
+		<script> 
+			local y = {0.45, 0.12, 0.01, 0.71, 2.1, 1.916, 0.35, 1.465, 0.01, 1.869, 1.518, 1.725, 2.049, 0.01, 0.172, 2.270, 1.445, 1.387, 1.996, 2.019, 1.589, 2.411, 1.62, 1.124, 0.86, 1.566}
+			for i=1,26 do
+				if 40 >= random(100) then
+					CreateItemModelBox("DocumentItemBox"..i, getPos("DocumentsBox_"..i.."_loc"), getObj("DocumentsBox_"..i.."_loc"):GetRotation(), "item_bp_doc"..random(3), 1.000, y[i])
+					getObj("DocumentItemModelDel"):AddEvent("GE_OBJECT_DIE", "DocumentItemBox"..i)
+					SetVar("DocumentItemsCreated", GetVar("DocumentItemsCreated").AsInt + 1)
+				end
+			end
+
+			if GetVar("DocumentItemsCreated").AsInt ~= 0 then
+				TActivate("DocumentItemModelDel")
+			end
+			trigger:Deactivate()
+		</script>
+	</trigger>
+
+	<trigger Name="DocumentItemModelDel" active="0">
+		<script>
+			local model = getObj("Model"..trigger:GetCallObjName())
+			if model then model:Remove() end
+			
+			trigger:IncCount()
+			local count = trigger:GetCount()
+			if GetVar("DocumentItemsCreated").AsInt > count then
 			return
 			end
 			trigger:Deactivate()
@@ -5824,7 +5847,32 @@
 
 			SetVar("FoodItemBoxCreated", 0)
 			TDeactivate("AnanagaItemModelDel")
-		
+
+			local air_obj = {"FakeAirBox", "airB", "AirBox", "OpacityItem_AirBox"}
+			for air = 1, 4 do
+				local chest = getObj(air_obj[air])
+				if chest then chest:Remove() end
+			end
+
+			for di = 1, 26 do
+				local chest = getObj("DocumentItemBox"..di)
+				if chest then chest:Remove() end
+				local model = getObj("ModelDocumentItemBox"..di)
+				if model then model:Remove() end
+				getObj("DocumentItemModelDel"):DelEventObj("GE_OBJECT_DIE", "DocumentItemBox"..di)
+			end
+
+			SetVar("DocumentItemsCreated", 0)
+			TDeactivate("DocumentItemModelDel")
+
+			local schest = getObj("ShturmanBox")
+			if schest then schest:Remove() end
+
+			for shts = 1, 2 do
+				local ssafe = getObj("shturman_safe"..shts)
+				if ssafe then ssafe:Remove() end
+			end
+			
 			trigger:Deactivate()
 		</script>
 	</trigger>
@@ -6086,7 +6134,9 @@
 				for f = 1, random(2) do 
 					boss:AddItemsToRepository(FuelUse[random(2)], 1)
 				end
-				boss:AddItemsToRepository(GetRandomWeightedItem(GetItemsCategory("med")), random(0,2))
+				for m = 1, random(0,2) do
+					boss:AddItemsToRepository(GetRandomWeightedItem(GetItemsCategory("med")), 1)
+				end
 				boss:AddItemsToRepository("ammo_chest_machinegun", random(0,2))
 				boss:GetPartByName("CHASSIS_BIG_GUN"):SetPropertyById(19, 5000)
 				boss:GetPartByName("CHASSIS_SMALL_GUN"):SetPropertyById(19, 0)
@@ -6196,6 +6246,15 @@
 			TDeactivate("ShturmanBoss_Faze2_R_Freezing_Timer")
 			if getObj("player_brdm2_barrier") then TActivate("ShturmanBoss_PlayerBarrierRemove") end
 			TDeactivate("ShturmanBoss_Faze2_BarrierScale")
+			TDeactivate("ShturmanBoss_ElementalGun_Tutorial")
+			TDeactivate("ShturmanBoss_Faze2_R_Melt_Tutorial")
+			TDeactivate("ShturmanBoss_Faze2_R_Wape_Tutorial")
+			TDeactivate("ShturmanBoss_Faze2_R_Overload_Tutorial")
+			TDeactivate("ShturmanBoss_Faze2_R_Freezing_Tutorial")
+			TDeactivate("ShturmanBoss_Faze2_R_Superconduct_Tutorial")
+			TDeactivate("ShturmanBoss_Faze2_R_Changed_Tutorial")
+			TDeactivate("ShturmanBoss_Faze2_R_Stellarconduct_Tutorial")
+			TDeactivate("ShturmanBoss_CreatePlayerBarrier_Tutorial")
 			
 			SetVar("ShturmanBossEntourageCreated", 0)
 			SetVar("ShturmanBossEntourageDie", 0)
@@ -6599,13 +6658,13 @@
 					if pl:GetPartByName("CHASSIS_GIANT_GUN") then
 						pl:GetPartByName("CHASSIS_GIANT_GUN"):SetPropertyById(35, 5)
 					end
-					if GetVar("ShturmanBoss_ElementalGunTutorial").AsInt ~= 1 then TActivate("ShturmanBoss_ElementalGun_Tutorial") end
+					if BookExists("ShturmanBoss_Brdm2EmelentalGunTutorial_Book") == nil then TActivate("ShturmanBoss_ElementalGun_Tutorial") end
 				else
 					TActivate("ShturmanBoss_Faze2_SpawnElementes")
 				end
 			end
 
-			if GetVar("ShturnanBossBarrier_Tutorial").AsInt == 0 then
+			if BookExists("ShturmanBoss_BarrierTutorial_Book") == nil then
 				TActivate("ShturmanBoss_Faze2_BarrierTutor")
 			end
 			trigger:Deactivate()
@@ -6624,7 +6683,10 @@
 		<event 	timeout="1" eventid="GE_TIME_PERIOD" />
 		<script>
 			local b = SpawnMessageBox(6)
-			if b == 1 then SetVar("ShturnanBossBarrier_Tutorial", 1) end
+			if b == 1 then 
+				AddBook("ShturmanBoss_BarrierTutorial_Book") 
+				SoundFadingMsg()
+			end
 			trigger:Deactivate()
 		</script>
 	</trigger>
@@ -6740,7 +6802,7 @@
 
 						SetVar("ShturmanBoss_ElementSelect", "0")
 
-						if GetVar("ShturmanBossSpawnElementes_Tutorial").AsInt == 0 then
+						if BookExists("ShturmanBoss_SpawnElementesTutorial_Book") == nil then
 							TActivate("ShturmanBoss_Faze2_SpawnElementesTutor")
 						end
 					end
@@ -6754,7 +6816,10 @@
 		<event 	timeout="1" eventid="GE_TIME_PERIOD" />
 		<script>
 			local b = SpawnMessageBox(7)
-			if b == 1 then SetVar("ShturmanBossSpawnElementes_Tutorial", 1) end
+			if b == 1 then 
+				AddBook("ShturmanBoss_SpawnElementesTutorial_Book") 
+				SoundFadingMsg()
+			end
 			trigger:Deactivate()
 		</script>
 	</trigger>
@@ -7035,8 +7100,21 @@
 				if prot == "Brdm2_01" or prot == "Brdm2_02" then
 					boss:AddModifier("hp", "- 2500")
 				end
+				if BookExists("ShturmanBoss_MeltTutorial_Book") == nil then TActivate("ShturmanBoss_Faze2_R_Melt_Tutorial") end
 			end
 			TActivate("ShturmanBoss_Faze2_SpawnElementes")
+			trigger:Deactivate()
+		</script>
+	</trigger>
+
+	<trigger Name="ShturmanBoss_Faze2_R_Melt_Tutorial" active="0">
+		<event 	timeout="1" eventid="GE_TIME_PERIOD" />
+		<script>
+			local b = SpawnMessageBox(12)
+			if b == 1 then 
+				AddBook("ShturmanBoss_MeltTutorial_Book")
+				SoundFadingMsg()
+			end
 			trigger:Deactivate()
 		</script>
 	</trigger>
@@ -7061,8 +7139,21 @@
 				if prot == "Brdm2_01" or prot == "Brdm2_02" then
 					boss:AddModifier("hp", "- 2500")
 				end
+				if BookExists("ShturmanBoss_WapeTutorial_Book") == nil then TActivate("ShturmanBoss_Faze2_R_Wape_Tutorial") end
 			end
 			TActivate("ShturmanBoss_Faze2_SpawnElementes")
+			trigger:Deactivate()
+		</script>
+	</trigger>
+
+	<trigger Name="ShturmanBoss_Faze2_R_Wape_Tutorial" active="0">
+		<event 	timeout="1" eventid="GE_TIME_PERIOD" />
+		<script>
+			local b = SpawnMessageBox(13)
+			if b == 1 then 
+				AddBook("ShturmanBoss_WapeTutorial_Book")
+				SoundFadingMsg()
+			end
 			trigger:Deactivate()
 		</script>
 	</trigger>
@@ -7098,6 +7189,19 @@
 				CreateEffectInsertedInRemove("ET_PS_AIRWAVE1", boss:GetPosition(), Quaternion(0, 0, 0, 1), true)
 				boss:GetPartByName("CHASSIS_BIG_GUN"):SetPropertyById(19, 5000) 
 				AddReactionTextFx("ET_PS_R_OVERLOADED_T", boss)
+				if BookExists("ShturmanBoss_OverloadTutorial_Book") == nil then TActivate("ShturmanBoss_Faze2_R_Overload_Tutorial") end
+			end
+			trigger:Deactivate()
+		</script>
+	</trigger>
+
+	<trigger Name="ShturmanBoss_Faze2_R_Overload_Tutorial" active="0">
+		<event 	timeout="1" eventid="GE_TIME_PERIOD" />
+		<script>
+			local b = SpawnMessageBox(14)
+			if b == 1 then 
+				AddBook("ShturmanBoss_OverloadTutorial_Book")
+				SoundFadingMsg()
 			end
 			trigger:Deactivate()
 		</script>
@@ -7138,6 +7242,7 @@
 				TDeactivate("ShturmanBoss_Dist")
 				TActivate("RemoveElementalGun")
 				TActivate("ShturmanBoss_Faze2_R_Freezing_Timer")
+				if BookExists("ShturmanBoss_FreezTutorial_Book") == nil then TActivate("ShturmanBoss_Faze2_R_Freezing_Tutorial") end
 			end
 			trigger:Deactivate()
 		</script>
@@ -7185,6 +7290,18 @@
 		</script>
 	</trigger>
 
+	<trigger Name="ShturmanBoss_Faze2_R_Freezing_Tutorial" active="0">
+		<event 	timeout="1" eventid="GE_TIME_PERIOD" />
+		<script>
+			local b = SpawnMessageBox(15)
+			if b == 1 then 
+				AddBook("ShturmanBoss_FreezTutorial_Book")
+				SoundFadingMsg()
+			end
+			trigger:Deactivate()
+		</script>
+	</trigger>
+
 <!-- Сверхпроводник -->
 	<trigger Name="ShturmanBoss_Faze2_R_Superconduct" active="0">
 		<event 	timeout="0" eventid="GE_TIME_PERIOD" />
@@ -7205,6 +7322,19 @@
 				if prot == "Brdm2_01" or prot == "Brdm2_02" then
 					boss:AddModifier("hp", "- 2500")
 				end
+				if BookExists("ShturmanBoss_SuperConductTutorial_Book") == nil then TActivate("ShturmanBoss_Faze2_R_Superconduct_Tutorial") end
+			end
+			trigger:Deactivate()
+		</script>
+	</trigger>
+
+	<trigger Name="ShturmanBoss_Faze2_R_Superconduct_Tutorial" active="0">
+		<event 	timeout="1" eventid="GE_TIME_PERIOD" />
+		<script>
+			local b = SpawnMessageBox(16)
+			if b == 1 then 
+				AddBook("ShturmanBoss_SuperConductTutorial_Book")
+				SoundFadingMsg()
 			end
 			trigger:Deactivate()
 		</script>
@@ -7242,6 +7372,7 @@
 							CreateEffectInsertedInRemove("ET_PS_WATER_CANNON_TRAIL_BIG", veh:GetPosition(), Quaternion(0, 0, 0, 1), true)
 							CreateEffectInsertedInRemove("ET_S_R_CHARGED", veh:GetPosition(), Quaternion(0, 0, 0, 1), true)
 							AddReactionTextFx("ET_PS_R_CHARGED_T", veh)
+							if BookExists("ShturmanBoss_ChangedTutorial_Book") == nil then TActivate("ShturmanBoss_Faze2_R_Changed_Tutorial") end
 						end
 					end
 				end
@@ -7262,6 +7393,18 @@
 			else
 				TActivate("ShturmanBoss_Faze2_R_Charged")
 			end
+		</script>
+	</trigger>
+
+	<trigger Name="ShturmanBoss_Faze2_R_Changed_Tutorial" active="0">
+		<event 	timeout="1" eventid="GE_TIME_PERIOD" />
+		<script>
+			local b = SpawnMessageBox(17)
+			if b == 1 then 
+				AddBook("ShturmanBoss_ChangedTutorial_Book")
+				SoundFadingMsg()
+			end
+			trigger:Deactivate()
 		</script>
 	</trigger>
 
@@ -7296,9 +7439,7 @@
 					pos.y = pos.y - 50
 					getObj("stellarconduct2"):SetPosition(pos)
 
-					if GetVar("ShturmanBoss_R_Stellarconduct_Tutorial").AsInt == 0 then 
-						TActivate("ShturmanBoss_Faze2_R_Stellarconduct_Tutorial")
-					end
+					if BookExists("ShturmanBoss_StellarConductTutorial_Book") == nil then TActivate("ShturmanBoss_Faze2_R_Stellarconduct_Tutorial") end
 				else
 					if GetVar("Stellarconduct_PlayerZone").AsInt == 1 then
 						if 3 >= GetVar("Stellarconduct_Attacks").AsInt then 
@@ -7500,7 +7641,10 @@
 		<event 	timeout="1" eventid="GE_TIME_PERIOD" />
 		<script>
 			local b = SpawnMessageBox(11)
-			if b == 1 then SetVar("ShturmanBoss_R_Stellarconduct_Tutorial", 1) end
+			if b == 1 then 
+				AddBook("ShturmanBoss_StellarConductTutorial_Book")
+				SoundFadingMsg()
+			end
 			trigger:Deactivate()
 		</script>
 	</trigger>
@@ -7847,7 +7991,12 @@
 				else
 					local item = GetItemsCategory(t)
 					if t == "use" then
-						item = DeleteTableObj(GetItemsCategory("use"), "fuel_nil_use") 
+						item = DeleteTableObj(GetItemsCategory("use"), "fuel_nil_use")
+					elseif t == "key" then
+						local cards = {"item_black_card", "item_blue_card", "item_green_card", "item_red_card", "item_violet_card", "item_white_card", "item_yellow_card"}
+						for c = 1, 7 do
+							table.insert(item, cards[c])
+						end
 					elseif t == "other" then
 						item = GetItemsCategory("other")
 						for ii = 1, getn(GetItemsCategory("other")) do
@@ -7908,7 +8057,10 @@
 		<event 	timeout="1.1"		eventid="GE_TIME_PERIOD" />
 		<script>
 			local b = SpawnMessageBox(8)
-			if b == 1 then SetVar("ShturmanBoss_ElementalGunTutorial", 1) end
+			if b == 1 then 
+				AddBook("ShturmanBoss_Brdm2EmelentalGunTutorial_Book")
+				SoundFadingMsg()
+			end
 			trigger:Deactivate()
 		</script>
 	</trigger>
@@ -8054,14 +8206,16 @@
 			if pl then
 				local prot = pl:GetProperty("Prototype").AsString
 				if prot == "Brdm2_01" or prot == "Brdm2_02" then
-					SetVar("PlayerBrdm2_Hp", pl:GetHealth())
-					SetVar("PlayerBrdm2_MaxHp", pl:GetMaxHealth())
-					SetVar("PlayerBrdm2_MaxDurability", pl:GetPartByName("CABIN"):GetPropertyById(20).AsInt)
-					SetVar("PlayerBrdm2_Durability", pl:GetPartByName("CABIN"):GetPropertyById(19).AsInt)
-					pl:AddModifier("maxhp", "= 5000")
-					pl:AddModifier("hp", "= 5000")
-					pl:GetPartByName("CABIN"):SetPropertyById(20, 400)
-					pl:GetPartByName("CABIN"):SetPropertyById(19, 400)
+					pl:AddModifier("maxhp", "+ 1500")
+					local hp = (pl:GetMaxHealth() + 1500) - pl:GetHealth()
+					SetVar("PlayerBrdm2_Hp", hp)
+					pl:AddModifier("hp", "+ "..hp)
+
+					pl:GetPartByName("CABIN"):SetPropertyById(20, pl:GetPartByName("CABIN"):GetPropertyById(20).AsInt + 280)
+					local dur = pl:GetPartByName("CABIN"):GetPropertyById(20).AsInt - pl:GetPartByName("CABIN"):GetPropertyById(19).AsFloat
+					SetVar("PlayerBrdm2_Durability", dur)
+					pl:GetPartByName("CABIN"):SetPropertyById(19, pl:GetPartByName("CABIN"):GetPropertyById(19).AsFloat + dur)
+
 					pl:SetNameFromScript("PlayerCar")
 					CreateNewSgNodeObject("ET_PS_ORACUL_MAIN6_1", "player_brdm2_barrier", -1, -1, pl:GetPosition(), Quaternion(0.0000, 0.0000, 0.0000, 1.0000), 0.250)
 					TActivate("ShturmanBoss_PlayerBarrierTp")
@@ -8069,15 +8223,15 @@
 					TDeactivate("FakePlayerDead")
 					local slot = pl:GetPartByName("CHASSIS_BIG_GUN")
 					if slot then
-						SetVar("PlayerBrdm2_Cannon01Reload", slot:GetPropertyById(35).AsFloat)
-						slot:SetPropertyById(35, slot:GetPropertyById(35).AsFloat - 3)
-						if 0.5 > slot:GetPropertyById(35).AsFloat then slot:SetPropertyById(35, 0.5) end
+						local reload = slot:GetPropertyById(35).AsFloat / 2
+						SetVar("PlayerBrdm2_Cannon01ReloadNew", reload)
+						slot:SetPropertyById(35, slot:GetPropertyById(35).AsFloat - reload)
 					end
 					local slot1 = pl:GetPartByName("CHASSIS_GIANT_GUN")
 					if slot1 then slot1:SetPropertyById(35, 2.5) end
 					AddImportantFadingMsgByStrIdFormatted("fm_brdm2_barrier")
 					SoundFadingMsg()
-					if GetVar("ShturmanBoss_PlayerBarrierTutorial").AsInt == 0 then TActivate("ShturmanBoss_CreatePlayerBarrier_Tutorial") end
+					if BookExists("ShturmanBoss_Brdm2PlayerBarrierTutorial_Book") == nil then TActivate("ShturmanBoss_CreatePlayerBarrier_Tutorial") end
 				end
 			end
 			trigger:Deactivate()
@@ -8088,7 +8242,10 @@
 		<event 	timeout="1"		eventid="GE_TIME_PERIOD" />
 		<script>
 			local b = SpawnMessageBox(9)
-			if b == 1 then SetVar("ShturmanBoss_PlayerBarrierTutorial", 1) end
+			if b == 1 then 
+				AddBook("ShturmanBoss_Brdm2PlayerBarrierTutorial_Book")
+				SoundFadingMsg()
+			end
 			trigger:Deactivate()
 		</script>
 	</trigger>
@@ -8136,23 +8293,21 @@
 			local pl = GetPlayerVehicle()
 			local barrier = getObj("player_brdm2_barrier")
 			if pl and barrier then 
-				pl:AddModifier("maxhp", "= "..GetVar("PlayerBrdm2_MaxHp").AsInt)
-				pl:AddModifier("hp", "= "..GetVar("PlayerBrdm2_Hp").AsFloat)
-				pl:GetPartByName("CABIN"):SetPropertyById(20, GetVar("PlayerBrdm2_MaxDurability").AsInt)
-				pl:GetPartByName("CABIN"):SetPropertyById(19, GetVar("PlayerBrdm2_Durability").AsInt)
+				pl:AddModifier("hp", "= "..pl:GetMaxHealth() - GetVar("PlayerBrdm2_Hp").AsFloat)
+				pl:AddModifier("maxhp", "- 1500")
+				pl:GetPartByName("CABIN"):SetPropertyById(19, pl:GetPartByName("CABIN"):GetPropertyById(20).AsInt - GetVar("PlayerBrdm2_Durability").AsInt)
+				pl:GetPartByName("CABIN"):SetPropertyById(20, pl:GetPartByName("CABIN"):GetPropertyById(20).AsInt - 280)
 				TActivate("FakePlayerDead")
 				TDeactivate("ShturmanBoss_PlayerBarrierTp")
 				TDeactivate("ShturmanBoss_PlayerBarrierHit")
 				TDeactivate("ShturmanBoss_PlayerBarrierScale")
 				local slot = pl:GetPartByName("CHASSIS_BIG_GUN")
-				if slot then slot:SetPropertyById(35, GetVar("PlayerBrdm2_Cannon01Reload").AsFloat) end
+				if slot then slot:SetPropertyById(35, slot:GetPropertyById(35).AsFloat + GetVar("PlayerBrdm2_Cannon01ReloadNew").AsFloat) end
 				local slot1 = pl:GetPartByName("CHASSIS_GIANT_GUN")
 				if slot1 then slot1:SetPropertyById(35, 5) end
-				SetVar("PlayerBrdm2_MaxDurability", 0)
 				SetVar("PlayerBrdm2_Durability", 0)
-				SetVar("PlayerBrdm2_MaxHp", 0)
 				SetVar("PlayerBrdm2_Hp", 0)
-				SetVar("PlayerBrdm2_Cannon01Reload", 0)
+				SetVar("PlayerBrdm2_Cannon01ReloadNew", 0)
 				SetVar("PlayerBrdm2_ShotsForBarrier", 0)
 				barrier:Remove()
 			end

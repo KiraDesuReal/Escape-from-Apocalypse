@@ -167,13 +167,8 @@ if ITEM_KEY_GATE_THETOWN_USED == nil then ITEM_KEY_GATE_THETOWN_USED = 0 end
 if ITEM_KEY_GATE_BUNKER014_USED == nil then ITEM_KEY_GATE_BUNKER014_USED = 0 end
 
 -- r5m1
-if SHTURMANBOSS_BARRIER_TUTORIAL == nil then SHTURMANBOSS_BARRIER_TUTORIAL = 0 end
-if SHTURMANBOSS_SPAWN_ELEMENTES_TUTORIAL == nil then SHTURMANBOSS_SPAWN_ELEMENTES_TUTORIAL = 0 end
-if SHTURMANBOSS_PLAYER_BARRIER_TUTORIAL == nil then SHTURMANBOSS_PLAYER_BARRIER_TUTORIAL = 0 end
-if SHTURMANBOSS_ELEMENTALGUN_TUTORIAL == nil then SHTURMANBOSS_ELEMENTALGUN_TUTORIAL = 0 end
 if PLAYER_BRDM2_ELEMENT_SELECT == nil then PLAYER_BRDM2_ELEMENT_SELECT = 0 end
 if OPEN_TELEPORT_R5M1_GLOBAL == nil then OPEN_TELEPORT_R5M1_GLOBAL = 0 end
-if SHTURMANBOSS_R_STELLARCONDUCT_TUTORIAL == nil then SHTURMANBOSS_R_STELLARCONDUCT_TUTORIAL = 0 end
 
 -- Рандомизируем пушки ботам 
 function GiveGunsForVehicle(vehicle, side_random)
@@ -431,10 +426,12 @@ function UseRestoreItem(item, heal_used)
 
 				if d_pr_cab >= durabilityCabMax then 
 					d_pr_cab = durabilityCabMax 
+					procent_d_cab = durabilityCabMax - cabin:GetProperty("durability").AsInt
 				end
 
 				if d_pr_bas >= durabilityBasMax then 
 					d_pr_bas = durabilityBasMax 
+					procent_d_bas = durabilityBasMax - basket:GetProperty("durability").AsInt
 				end
 
 				if cabin then cabin:SetProperty("durability", d_pr_cab) end 
@@ -1682,6 +1679,13 @@ function GetItemWeight(item)
 	if item == "item_key_gate_basefelix" then r = 30 end
 	if item == "item_key_gate_vaterland" then r = 30 end
 	if item == "item_key_gate_bunker014" then r = 15 end
+	if item == "item_black_card" then r = 0.01 end
+	if item == "item_blue_card" then r = 0.15 end
+	if item == "item_green_card" then r = 0.04 end
+	if item == "item_red_card" then r = 0.075 end
+	if item == "item_violet_card" then r = 0.3 end
+	if item == "item_white_card" then r = 0.8 end
+	if item == "item_yellow_card" then r = 0.5 end
 
 	if item == "ammo_chest_artillerygun" then r = 20 end
 	if item == "ammo_chest_heavygun" then r = 40 end
@@ -1844,6 +1848,14 @@ function GetItemWeight(item)
 	if item == "item_salewa" then r = 25 end
 	if item == "item_vazelin" then r = 50 end
 	if item == "item_zvezda" then r = 50 end
+	if item == "item_adrenaline" then r = 30 end
+	if item == "item_etg" then r = 18 end
+	if item == "item_obdolbos" then r = 20 end
+	if item == "item_propital" then r = 35 end
+	if item == "item_sj1" then r = 30 end
+	if item == "item_sj6" then r = 30 end
+	if item == "item_sj12" then r = 20 end
+	if item == "item_zagustin" then r = 25 end
 
 	if item == "item_airfilter" then r = 6 end
 	if item == "item_ananaga" then r = 3 end
@@ -2031,8 +2043,8 @@ function AllItems()
 	local Items = {"potato", "scrap_metal", "firewood", "oil", "bottle", "fuel", "machinery", "tobacco", "book", "electronics",
 					"doski", "details", "shkatulka",
 					"scrap_metal_use", "scrap_metal_use_insured", "machinery_use", "machinery_use_insured", "electronics_use", "electronics_use_insured", "oil_use", "oil_use_insured", "fuel_full_use", "fuel_full_use_insured", "fuel_nil_use", "fuel_nil_use_insured",
-					"item_key_gate_thetown", "item_key_gate_basefelix", "item_key_gate_vaterland", "item_key_gate_bunker014",
-					"item_green_fier",
+					"item_key_gate_thetown", "item_key_gate_basefelix", "item_key_gate_vaterland", "item_key_gate_bunker014", "item_safecode1", "item_safecode2", "item_safecode3", "item_safecode4", "item_safecode5", "item_safecode6", "item_safecode7", "item_safecode8", "item_safecode9", "item_safecode10", "item_black_card", "item_blue_card", "item_green_card", "item_red_card", "item_violet_card", "item_white_card", "item_yellow_card",
+					"item_green_fier", 
 					"ammo_chest_artillerygun", "ammo_chest_artillerygunForSale", "ammo_chest_artillerygun_insured", "ammo_chest_heavygun", "ammo_chest_heavygunForSale", "ammo_chest_heavygun_insured", "ammo_chest_machinegun", "ammo_chest_machinegunForSale", "ammo_chest_machinegun_insured", "ammo_chest_rocketgun", "ammo_chest_rocketgunForSale", "ammo_chest_rocketgun_insured", "ammo_chest_shotgun", "ammo_chest_shotgunForSale", "ammo_chest_shotgun_insured", "ammo_ballon_lasergun", "ammo_ballon_lasergun_insured", "ammo_ballon_plasmagun", "ammo_ballon_plasmagun_insured", "ammo_ballon_turbo", "ammo_ballon_turbo_insured",
 					"item_bolts", "item_datchik", "item_hose", "item_insulation", "item_kek", "item_military_tube", "item_nails", "item_nuts", "item_parts", "item_pena", "item_plex", "item_poheram", "item_scotch", "item_screws", "item_thermometer", "item_tube",
 					"item_bp", "item_cable", "item_converter", "item_cooler", "item_cpu", "item_drill", "item_dvd", "item_electronics_components", "item_energo_lump", "item_engine", "item_gazan", "item_geiger", "item_gpu", "item_hdd", "item_helix", "item_iridiym", "item_kondesators", "item_lcd", "item_lump", "item_magnet", "item_military_cable", "item_phone", "item_plate", "item_ram", "item_rele", "item_svech", "item_tetris", "item_tplug", "item_ultra_lump", "item_usb", "item_virtex", "item_vpx", "item_wires", "item_controller", "item_gyrotachometer", "item_military_plate", "item_rfid",
@@ -2040,8 +2052,8 @@ function AllItems()
 					"item_dry", "item_hunter_spich", "item_lighter", "item_prisadka", "item_propan", "item_spich", "item_survl", "item_termit", "item_trotile", "item_wd40_100", "item_wd40_400", "item_zibbo", "item_gunpowder",
 					"item_sugar", "item_sausage", "item_anechka", "item_apocola", "item_bear_rations", "item_beer", "item_coffeecan", "item_cookies", "item_crackers", "item_ebelya", "item_energycan", "item_gorbusha", "item_grechka", "item_juice_apple", "item_juice_orange", "item_kirieshki", "item_kvas", "item_marrow", "item_meat", "item_milkcan", "item_nash_juice", "item_noodles", "item_pashtet", "item_peas", "item_saira", "item_seld", "item_snickers", "item_teabox", "item_tushonka", "item_tushonka_small", "item_usec_rations", "item_water_bottle", "item_water_metal_bottle", "item_whiskey", "item_keqpotato",
 					"item_alkani", "item_hlor", "item_paper", "item_salt", "item_soap", "item_soda", "item_tb", "item_toothpaste",
-					"item_diary", "item_diary_s", "item_disk", "item_disk_exmachina", "item_flashdrive", "item_manual", "item_rozvidka", "item_sas", "item_ssd",
-					"item_aquapeps", "item_c6h8o6", "item_h2o2", "item_ledx", "item_medical_tools", "item_naci", "item_oftalmaskop", "item_suringe", "item_afak", "item_ai2", "item_analgin", "item_carmed", "item_grizzly", "item_ifak", "item_med", "item_morfie", "item_salewa", "item_vazelin", "item_zvezda",
+					"item_diary", "item_diary_s", "item_disk", "item_disk_exmachina", "item_flashdrive", "item_manual", "item_rozvidka", "item_sas", "item_ssd", "item_bp_doc1", "item_bp_doc2", "item_bp_doc3",
+					"item_aquapeps", "item_c6h8o6", "item_h2o2", "item_ledx", "item_medical_tools", "item_naci", "item_oftalmaskop", "item_suringe", "item_afak", "item_ai2", "item_analgin", "item_carmed", "item_grizzly", "item_ifak", "item_med", "item_morfie", "item_salewa", "item_vazelin", "item_zvezda", "item_adrenaline", "item_etg", "item_obdolbos", "item_propital", "item_sj1", "item_sj6", "item_sj12", "item_zagustin",
 					"item_airfilter", "item_ananaga", "item_emre_kara", "item_filter", "item_fitanyashka", "item_jeton_bear", "item_jeton_usec", "item_pants40grn", "item_paracord", "item_pavlikrpg", "item_vitalik", "item_vodka", "item_waterfilter", "item_zapal", "item_monolit", "item_kaktus", "item_keqing", "item_carsen", "item_metallodetector", "item_stakanyash", "item_kubok_kikiki", "item_knife_sectarian", "item_christmas_ball_blue", "item_christmas_ball_red", "item_christmas_ball_white", "item_christmas_star", "item_water_canister", "item_chizuru", "item_poster_keqing", "item_poster_exception", "item_poster_buyanov", "item_poster_pavlik", "item_poster_biznesman", "item_poster_ural", "item_poster_belaz", "item_poster_vitalik",
 					"item_awl", "item_buldex", "item_fullmaster", "item_handrill", "item_leatherman", "item_metalscissors", "item_nippers", "item_pipe_wrench", "item_pliers", "item_pliers_round", "item_ratchet_wrench", "item_roulet", "item_screw", "item_screw_flat", "item_screw_flat_long", "item_sewing_kit", "item_toolset", "item_wrench",
 					"item_bitcoin", "item_cat", "item_chain", "item_chain_gold", "item_chiken", "item_ex", "item_lion", "item_rolex", "item_skullring", "item_teapon", "item_woodclock", "item_vitaly", "item_silver_skull", "item_vaze", "item_duck",
@@ -2066,7 +2078,7 @@ function GetItemsCategory(category)
 	local food = {"item_vodka", "item_ananaga", "item_sugar", "item_sausage", "item_anechka", "item_apocola", "item_bear_rations", "item_beer", "item_coffeecan", "item_cookies", "item_crackers", "item_ebelya", "item_energycan", "item_gorbusha", "item_grechka", "item_juice_apple", "item_juice_orange", "item_kirieshki", "item_kvas", "item_marrow", "item_meat", "item_milkcan", "item_noodles", "item_pashtet", "item_peas", "item_saira", "item_seld", "item_snickers", "item_teabox", "item_tushonka", "item_tushonka_small", "item_usec_rations", "item_water_bottle", "item_water_metal_bottle", "item_whiskey", "item_nash_juice", "item_keqpotato"}		
 	local household = {"item_alkani", "item_hlor", "item_paper", "item_salt", "item_soap", "item_tb", "item_toothpaste", "item_sugar", "item_stakanyash", "item_soda"}		
 	local info = {"item_diary", "item_diary_s", "item_disk", "item_disk_exmachina", "item_flashdrive", "item_manual", "item_rozvidka", "item_sas", "item_ssd"}
-	local med = {"item_aquapeps", "item_c6h8o6", "item_h2o2", "item_ledx", "item_medical_tools", "item_naci", "item_oftalmaskop", "item_suringe", "item_afak", "item_ai2", "item_analgin", "item_carmed", "item_grizzly", "item_ifak", "item_med", "item_morfie", "item_salewa", "item_vazelin", "item_zvezda"}
+	local med = {"item_aquapeps", "item_c6h8o6", "item_h2o2", "item_ledx", "item_medical_tools", "item_naci", "item_oftalmaskop", "item_suringe", "item_afak", "item_ai2", "item_analgin", "item_carmed", "item_grizzly", "item_ifak", "item_med", "item_morfie", "item_salewa", "item_vazelin", "item_zvezda", "item_adrenaline", "item_etg", "item_obdolbos", "item_propital", "item_sj1", "item_sj6", "item_sj12", "item_zagustin"}
 	local other = {"item_cat", "book", "item_airfilter", "item_ananaga", "item_emre_kara", "item_filter", "item_fitanyashka", "item_paracord", "item_vitalik", "item_vodka", "item_pants40grn", "item_waterfilter", "item_zapal", "item_monolit", "item_kaktus", "item_keqing", "item_carsen", "item_metallodetector", "item_stakanyash", "item_kubok_kikiki", "item_chizuru", "item_poster_keqing", "item_poster_exception", "item_poster_buyanov", "item_poster_pavlik", "item_poster_biznesman", "item_poster_ural", "item_poster_belaz", "item_poster_vitalik"}		
 	local tools = {"item_awl", "item_buldex", "item_fullmaster", "item_handrill", "item_leatherman", "item_metalscissors", "item_nippers", "item_pipe_wrench", "item_pliers", "item_pliers_round", "item_ratchet_wrench", "item_roulet", "item_screw", "item_screw_flat", "item_screw_flat_long", "item_sewing_kit", "item_toolset", "item_wrench", "item_vitalik"}		
 	local valuables = {"item_monolit", "item_kaktus", "item_keqing", "item_carsen", "item_metallodetector", "item_stakanyash", "item_kubok_kikiki", "item_chizuru", "item_fitanyashka", "item_emre_kara", "shkatulka", "item_bitcoin", "item_cat", "item_chain", "item_chain_gold", "item_chiken", "item_ex", "item_lion", "item_rolex", "item_skullring", "item_teapon", "item_silver_skull", "item_vaze", "item_duck", "item_woodclock", "item_nebrosart"}			
@@ -2955,7 +2967,7 @@ function RewardForDailyQuests()
 	local Gadgets = {GetItemsCategory("gadget1")[random(getn(GetItemsCategory("gadget1")))], GetItemsCategory("gadget2")[random(getn(GetItemsCategory("gadget2")))], GetItemsCategory("gadget3")[random(getn(GetItemsCategory("gadget3")))]}
 	local OtherItems = {"potato", "firewood", "bottle", "tobacco", "book",
 						"doski", "details", "shkatulka",
-						"item_key_gate_thetown", "item_key_gate_vaterland", "item_key_gate_bunker014", "item_green_fier",
+						"item_key_gate_thetown", "item_key_gate_vaterland", "item_key_gate_bunker014", "item_green_fier", "item_blue_card", "item_violet_card", "item_white_card", "item_yellow_card",
 						"item_bolts", "item_datchik", "item_hose", "item_insulation", "item_kek", "item_military_tube", "item_nails", "item_nuts", "item_parts", "item_pena", "item_plex", "item_poheram", "item_scotch", "item_screws", "item_thermometer", "item_tube",
 						"item_bp", "item_cable", "item_converter", "item_cooler", "item_cpu", "item_drill", "item_dvd", "item_electronics_components", "item_energo_lump", "item_engine", "item_gazan", "item_geiger", "item_gpu", "item_hdd", "item_helix", "item_iridiym", "item_kondesators", "item_lcd", "item_lump", "item_magnet", "item_military_cable", "item_phone", "item_plate", "item_ram", "item_rele", "item_svech", "item_tetris", "item_tplug", "item_ultra_lump", "item_usb", "item_virtex", "item_vpx", "item_wires", "item_controller", "item_gyrotachometer", "item_military_plate", "item_rfid",
 						"item_accum", "item_battery_aa", "item_battery_d", "item_car_battery", "item_cyclon", "item_green_battery", "item_powerbank", "item_tank_battery",
@@ -2963,7 +2975,7 @@ function RewardForDailyQuests()
 						"item_sugar", "item_sausage", "item_anechka", "item_apocola", "item_bear_rations", "item_beer", "item_coffeecan", "item_cookies", "item_crackers", "item_ebelya", "item_energycan", "item_gorbusha", "item_grechka", "item_juice_apple", "item_juice_orange", "item_kirieshki", "item_kvas", "item_marrow", "item_meat", "item_milkcan", "item_nash_juice", "item_noodles", "item_pashtet", "item_peas", "item_saira", "item_seld", "item_snickers", "item_teabox", "item_tushonka", "item_tushonka_small", "item_usec_rations", "item_water_bottle", "item_water_metal_bottle", "item_whiskey", "item_keqpotato",
 						"item_alkani", "item_hlor", "item_paper", "item_salt", "item_soap", "item_soda", "item_tb", "item_toothpaste",
 						"item_diary", "item_diary_s", "item_disk", "item_disk_exmachina", "item_flashdrive", "item_manual", "item_rozvidka", "item_sas", "item_ssd",
-						"item_aquapeps", "item_c6h8o6", "item_h2o2", "item_ledx", "item_medical_tools", "item_naci", "item_oftalmaskop", "item_suringe", "item_afak", "item_ai2", "item_analgin", "item_carmed", "item_grizzly", "item_ifak", "item_med", "item_morfie", "item_salewa", "item_vazelin", "item_zvezda",
+						"item_aquapeps", "item_c6h8o6", "item_h2o2", "item_ledx", "item_medical_tools", "item_naci", "item_oftalmaskop", "item_suringe", "item_afak", "item_ai2", "item_analgin", "item_carmed", "item_grizzly", "item_ifak", "item_med", "item_morfie", "item_salewa", "item_vazelin", "item_zvezda", "item_adrenaline", "item_etg", "item_obdolbos", "item_propital", "item_sj1", "item_sj6", "item_sj12", "item_zagustin",
 						"item_airfilter", "item_ananaga", "item_emre_kara", "item_filter", "item_fitanyashka", "item_pants40grn", "item_paracord", "item_vitalik", "item_vodka", "item_waterfilter", "item_zapal", "item_monolit", "item_kaktus", "item_keqing", "item_carsen", "item_metallodetector", "item_stakanyash", "item_kubok_kikiki", "item_chizuru", "item_poster_keqing", "item_poster_exception", "item_poster_buyanov", "item_poster_pavlik", "item_poster_biznesman", "item_poster_ural", "item_poster_belaz", "item_poster_vitalik",
 						"item_awl", "item_buldex", "item_fullmaster", "item_handrill", "item_leatherman", "item_metalscissors", "item_nippers", "item_pipe_wrench", "item_pliers", "item_pliers_round", "item_ratchet_wrench", "item_roulet", "item_screw", "item_screw_flat", "item_screw_flat_long", "item_sewing_kit", "item_toolset", "item_wrench",
 						"item_bitcoin", "item_cat", "item_chain", "item_chain_gold", "item_chiken", "item_ex", "item_lion", "item_rolex", "item_skullring", "item_teapon", "item_woodclock", "item_silver_skull", "item_vaze", "item_duck", "item_nebrosart"}

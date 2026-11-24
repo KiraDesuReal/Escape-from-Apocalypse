@@ -27,22 +27,22 @@
 
 	<string
 		id="6"
-		value="Periodically, the Shturman applies a shield of a specific element to themselves. There are 4 types of shields: @ffff3c00Piro@FF404040, @ff00fcffKrio@FF404040, @ff005affHydro@FF404040, @ff8a27ebElectro@FF404040. During this, you cannot damage the Sturman’s health directly, you must first destroy his shield."
+		value="Sturman's shield||Periodically, the Shturman applies a shield of a specific element to themselves. There are 4 types of shields: @ffff3c00Piro@FF404040, @ff00fcffKrio@FF404040, @ff005affHydro@FF404040, @ff8a27ebElectro@FF404040. During this, you cannot damage the Sturman’s health directly, you must first destroy his shield."
 		numButtons="1" />
 
 	<string
 		id="7"
-		value="To effectively break a Shturman’s shield, use elemental reactions. Sellect an elemental particle of the appropriate element and fire it at the shield. If the shield is not immune to that element, an elemental reaction will occur, dealing devastating damage to the shield.||Elemental reactions:||@ffff3c00Piro @FF404040+ @ff00fcffKrio @FF404040= @ff00fcffMelt|@ff00fcffKrio @FF404040+ @ffff3c00Piro @FF404040= @ff00fcffMelt||@ffff3c00Piro @FF404040+ @ff005affHydro @FF404040= @fffd7700Vaporize|@ff005affHydro @FF404040+ @ffff3c00Piro @FF404040= @fffd7700Vaporize||@ffff3c00Piro @FF404040+ @ff8a27ebElectro @FF404040= @ffc45145Overloaded|@ff8a27ebElectro @FF404040+ @ffff3c00Piro @FF404040= @ffc45145Overloaded||@ff00fcffKrio @FF404040+ @ff005affHydro @FF404040= @ffb5d7e6Frozen|@ff005affHydro @FF404040+ @ff00fcffKrio @FF404040= @ffb5d7e6Frozen||@ff00fcffKrio @FF404040+ @ff8a27ebElectro @FF404040= @ffd1d6fdSuperconduct|@ff8a27ebElectro @FF404040+ @ff00fcffKrio @FF404040= @ffd1d6fdSuperconduct||@ff005affHydro @FF404040+ @ff8a27ebElectro @FF404040= @ff8a27ebCharged|@ff8a27ebElectro @FF404040+ @ff005affHydro @FF404040= @ff8a27ebCharged"
+		value="Elementary particles and reactions||To effectively break a Shturman’s shield, use elemental reactions. Sellect an elemental particle of the appropriate element and fire it at the shield. If the shield is not immune to that element, an elemental reaction will occur, dealing devastating damage to the shield.||Elemental reactions:||@ffff3c00Piro @FF404040+ @ff00fcffKrio @FF404040= @ff00fcffMelt|@ff00fcffKrio @FF404040+ @ffff3c00Piro @FF404040= @ff00fcffMelt||@ffff3c00Piro @FF404040+ @ff005affHydro @FF404040= @fffd7700Vaporize|@ff005affHydro @FF404040+ @ffff3c00Piro @FF404040= @fffd7700Vaporize||@ffff3c00Piro @FF404040+ @ff8a27ebElectro @FF404040= @ffc45145Overloaded|@ff8a27ebElectro @FF404040+ @ffff3c00Piro @FF404040= @ffc45145Overloaded||@ff00fcffKrio @FF404040+ @ff005affHydro @FF404040= @ffb5d7e6Frozen|@ff005affHydro @FF404040+ @ff00fcffKrio @FF404040= @ffb5d7e6Frozen||@ff00fcffKrio @FF404040+ @ff8a27ebElectro @FF404040= @ffd1d6fdSuperconduct|@ff8a27ebElectro @FF404040+ @ff00fcffKrio @FF404040= @ffd1d6fdSuperconduct||@ff005affHydro @FF404040+ @ff8a27ebElectro @FF404040= @ff8a27ebCharged|@ff8a27ebElectro @FF404040+ @ff005affHydro @FF404040= @ff8a27ebCharged"
 		numButtons="1" />
 
 	<string
 		id="8"
-		value="While operating the BRDM-2 during the battle against the  Shturman, you can use the elemental cannon. Press the @FF1D1D1DHorn @FF404040key and select the element you wish the cannon to fire. There is no need to collect particles anymore—you decide which element to use.||@FF780a0aWarning:|@FF404040The damage-tracking system may not always function correctly; therefore, after the elemental cannon reloads, wait one second before firing. Additionally, it is recommended to refrain from firing other weapons while using the elemental cannon. You may resume full-scale fire only after the elemental projectile has reached the enemy and the hit has been registered."
+		value="BRDM-2: Elemental cannon||While operating the BRDM-2 during the battle against the  Shturman, you can use the elemental cannon. Press the @FF1D1D1DHorn @FF404040key and select the element you wish the cannon to fire. There is no need to collect particles anymore—you decide which element to use.||@FF780a0aWarning:|@FF404040The damage-tracking system may not always function correctly; therefore, after the elemental cannon reloads, wait one second before firing. Additionally, it is recommended to refrain from firing other weapons while using the elemental cannon. You may resume full-scale fire only after the elemental projectile has reached the enemy and the hit has been registered."
 		numButtons="1" />
 
 	<string
 		id="9"
-		value="By dealing a certain amount of damage to the Shturman, you can charge your own shield. While it may not be as sturdy, this shield is capable of protecting you against all types of reactions.||@FF780a0aWarning:|@FF404040Do not remove or install any gadgets on the cabin while the shield is active."
+		value="BRDM-2: Rechargeable shield||By dealing a certain amount of damage to the Shturman, you can charge your own shield. While it may not be as sturdy, this shield is capable of protecting you against all types of reactions."
 		numButtons="1" />
 
 	<string
@@ -51,15 +51,45 @@
 		numButtons="2" />
 
 	<string
+		id="11"
+		value="@ffe1d1fbStellar-Conduct@FF404040||When the @ff00fcffCryo@FF404040 and @ff8a27ebElectro@FF404040 elements interact, the Elemental Cannon can transform the @ffd1d6fdSuperconduct@FF404040 reaction into a @ffe1d1fbStellar-Conduct@FF404040 reaction. Triggering this reaction creates an area on the field where players receive a damage bonus for subsequent @ffe1d1fbStellar-Conduct@FF404040 reactions. This area lasts for @FF1D1D1D12@FF404040 seconds; triggering a @ffe1d1fbStellar-Conduct@FF404040 reaction resets the timer and tracks the number of times the reaction has been triggered @FF1D1D1D(up to a maximum of 3)@FF404040. When the timer expires or the Shturman’s shield is destroyed, vehicles within the area take @ffe1d1fbStellar-Conduct@FF404040 damage—the amount of damage dealt depends on how many times the @ffe1d1fbStellar-Conduct@FF404040 reaction was triggered within that area."
+		numButtons="1" />
+
+	<string
+		id="12"
+		value="@ff00fcffMelt@FF404040||When the @ffff3c00Pyro@FF404040 and @ff00fcffCryo@FF404040 elements interact, the @ff00fcffMelt@FF404040 reaction is triggered. As a first-order reaction, it significantly increases the damage dealt to the target.||Damage is calculated using the following formula: @FF1D1D1D(base reaction damage + total damage from all of the player's weapons)@FF404040 * damage multiplier.||@ff00fcffCryo@FF404040 shield + @ffff3c00Pyro@FF404040 element = @FF1D1D1D2.0x@FF404040 damage multiplier.|@ffff3c00Pyro@FF404040 shield + @ff00fcffCryo@FF404040 element = @FF1D1D1D1.5x@FF404040 damage multiplier."
+		numButtons="1" />
+
+	<string
+		id="13"
+		value="@fffd7700Vaporize@FF404040||When the @ffff3c00Pyro@FF404040 and @ff005affHydro@FF404040 elements interact, the @fffd7700Vaporize@FF404040 reaction is triggered. As a first-order reaction, it significantly increases the damage dealt to the target.||Damage is calculated using the following formula: @FF1D1D1D(base reaction damage + total damage from all of the player's weapons)@FF404040 * damage multiplier.||@ffff3c00Pyro@FF404040 shield + @ff005affHydro@FF404040 element = @FF1D1D1D2.0x@FF404040 damage multiplier.|@ff005affHydro@FF404040 shield + @ffff3c00Pyro@FF404040 element = @FF1D1D1D1.5x@FF404040 damage multiplier."
+		numButtons="1" />
+
+	<string
+		id="14"
+		value="@ffc45145Overloaded@FF404040||When the @ffff3c00Pyro@FF404040 and @ff8a27ebElectro@FF404040 elements interact, the @ffc45145Overloaded@FF404040 reaction is triggered. This reaction deals damage to the target and creates an explosion at the point of impact, which deals area-of-effect damage within a @FF1D1D1D30m@FF404040 radius and knocks enemies back a short distance."
+		numButtons="1" />
+
+	<string
+		id="15"
+		value="@ffb5d7e6Frozen@FF404040||When the @ff00fcffCryo@FF404040 and @ff005affHydro@FF404040 elements interact, the @ffb5d7e6Frozen@FF404040 reaction is triggered. This reaction temporarily immobilizes the Sturman and removes all active effects from him, allowing you to deal damage without hindrance. The @ffb5d7e6Frozen@FF404040 effect lasts for @FF1D1D1D8@FF404040 seconds."
+		numButtons="1" />
+
+	<string
+		id="16"
+		value="@ffd1d6fdSuperconduct@FF404040||When the @ff00fcffCryo@FF404040 and @ff8a27ebElectro@FF404040 elements interact, the @ffd1d6fdSuperconduct@FF404040 reaction is triggered. This reaction deals damage to both the target and nearby enemies within a @FF1D1D1D40m@FF404040 radius."
+		numButtons="1" />
+
+	<string
+		id="17"
+		value="@ff8a27ebCharged@FF404040||When the @ff005affHydro@FF404040 and @ff8a27ebElectro@FF404040 elements interact, the @ff8a27ebCharged@FF404040 reaction is triggered. This reaction strikes targets with lightning, affecting all enemies within a @FF1D1D1D40m@FF404040 radius of the initial target. A maximum of @FF1D1D1D3@FF404040 lightning strikes can occur."
+		numButtons="1" />
+
+	<string
 		id="90002"
 		value="Do you wish to open the gate?"
 		numButtons="2" />
-
-	<string
-		id="11"
-		value="When the @ff00fcffCryo@FF404040 and @ff8a27ebElectro@FF404040 elements interact, the Elemental Cannon can transform the @ffd1d6fdSuperconduct@FF404040 reaction into a @ffc5c5feStellar-Conduct@FF404040 reaction. Triggering this reaction creates an area on the field where players receive a damage bonus for subsequent @ffc5c5feStellar-Conduct@FF404040 reactions. This area lasts for 12 seconds; triggering a @ffc5c5feStellar-Conduct@FF404040 reaction resets the timer and tracks the number of times the reaction has been triggered (up to a maximum of 3). When the timer expires or the Shturman’s shield is destroyed, vehicles within the area take @ffc5c5feStellar-Conduct@FF404040 damage—the amount of damage dealt depends on how many times the @ffc5c5feStellar-Conduct@FF404040 reaction was triggered within that area."
-		numButtons="1" />
-
+    
 	<string
 		id="77773"
 		msgType="SCROLL"

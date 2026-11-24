@@ -132,13 +132,6 @@
 	</model>
 
 	<model
-		id="documents_box"
-		shadow="1"
-		shadowVolume="0"
-		windwavy="0"
-		file="data\models\objects\box\documents_box\documents_box.gam" />
-
-	<model
 		id="gun_box1"
 		shadow="1"
 		shadowVolume="0"
@@ -2052,11 +2045,60 @@
 
 <!-- electronics items -->
 	<model
+		id="bp"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\electronics\bp\bp.gam" />
+
+	<model
+		id="cooler"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\electronics\cooler\cooler.gam" />
+
+	<model
+		id="cpu"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\electronics\cpu\cpu.gam" />
+
+	<model
+		id="flashdrive"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\info\flashdrive\flashdrive.gam" />
+
+	<model
+		id="geiger"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\electronics\geiger\geiger.gam" />
+
+	<model
+		id="hdd"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\electronics\hdd\hdd.gam" />
+
+	<model
 		id="phone"
 		shadow="0"
 		shadowVolume="0"
 		windwavy="0"
 		file="data\models\Goods\electronics\phone\phone.gam" />
+
+	<model
+		id="tetriz"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\electronics\tetriz\tetriz.gam" />
 
 	<model
 		id="wires"
@@ -2093,6 +2135,14 @@
 		shadowVolume="0"
 		windwavy="0"
 		file="data\models\Goods\energo\green_battery\green_battery.gam" />
+
+<!-- flammable items -->
+	<model
+		id="gunpowder"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\flammable\gunpowder\gunpowder.gam" />
 
 <!-- household items -->
 	<model
@@ -2349,6 +2399,41 @@
 		windwavy="0"
 		file="data\models\Goods\info\disks\disk_exmachina.gam" />
 
+	<model
+		id="rozvidka"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\info\rozvidka\data.gam" />
+
+	<model
+		id="ssd"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\info\ssd\ssd.gam" />
+
+	<model
+		id="bp_doc1"
+		shadow="1"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\info\battle_pass_doc\battle_pass_doc1.gam" />
+
+	<model
+		id="bp_doc2"
+		shadow="1"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\info\battle_pass_doc\battle_pass_doc2.gam" />
+
+	<model
+		id="bp_doc3"
+		shadow="1"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\info\battle_pass_doc\battle_pass_doc3.gam" />
+
 <!-- keys items -->
 	<model
 		id="key_1"
@@ -2371,6 +2456,125 @@
 		windwavy="0"
 		file="data\models\Goods\keys\key_3\key_3.gam" />
 
+	<model
+		id="black_card"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\keys\labs_card\black_card.gam" />
+
+	<model
+		id="blue_card"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\keys\labs_card\blue_card.gam" />
+
+	<model
+		id="green_card"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\keys\labs_card\green_card.gam" />
+
+	<model
+		id="red_card"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\keys\labs_card\red_card.gam" />
+
+	<model
+		id="violet_card"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\keys\labs_card\violet_card.gam" />
+	
+	<model
+		id="white_card"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\keys\labs_card\white_card.gam" />
+
+	<model
+		id="yellow_card"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\keys\labs_card\yellow_card.gam" />
+
+	<model
+		id="safecode1"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\keys\safecode\code1.gam" />
+
+	<model
+		id="safecode2"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\keys\safecode\code2.gam" />
+
+	<model
+		id="safecode3"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\keys\safecode\code3.gam" />
+
+	<model
+		id="safecode4"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\keys\safecode\code4.gam" />
+
+	<model
+		id="safecode5"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\keys\safecode\code5.gam" />
+
+	<model
+		id="safecode6"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\keys\safecode\code6.gam" />
+
+	<model
+		id="safecode7"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\keys\safecode\code7.gam" />
+
+	<model
+		id="safecode8"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\keys\safecode\code8.gam" />
+
+	<model
+		id="safecode9"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\keys\safecode\code9.gam" />
+
+	<model
+		id="safecode10"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\keys\safecode\code10.gam" />
+	
 <!-- medical items -->
 	<model
 		id="ai2"
@@ -2385,6 +2589,83 @@
 		shadowVolume="0"
 		windwavy="0"
 		file="data\models\Goods\medical\h2o2\h2o2.gam" />
+
+	<model
+		id="adrenaline"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\medical\enjectors\adrenaline.gam" />
+
+	<model
+		id="etg"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\medical\enjectors\etg.gam" />
+
+	<model
+		id="morfie"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\medical\enjectors\morfie.gam" />
+
+	<model
+		id="obdolbos"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\medical\enjectors\obdolbos.gam" />
+
+	<model
+		id="propital"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\medical\enjectors\propital.gam" />
+
+	<model
+		id="sj1"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\medical\enjectors\sj1.gam" />
+
+	<model
+		id="sj6"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\medical\enjectors\sj6.gam" />
+
+	<model
+		id="sj12"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\medical\enjectors\sj12.gam" />
+
+	<model
+		id="zagustin"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\medical\enjectors\zagustin.gam" />
+
+	<model
+		id="vazelin"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\medical\vazelin\vazelin.gam" />
+
+	<model
+		id="zvezda"
+		shadow="0"
+		shadowVolume="0"
+		windwavy="0"
+		file="data\models\Goods\medical\zvezda\zvezda.gam" />
 
 <!-- other items -->
 	<model
@@ -2638,74 +2919,11 @@
 
 <!-- special items -->
 	<model
-		id="safecode1"
+		id="search_data_doc"
 		shadow="0"
 		shadowVolume="0"
 		windwavy="0"
-		file="data\models\Goods\keys\safecode\code1.gam" />
-
-	<model
-		id="safecode2"
-		shadow="0"
-		shadowVolume="0"
-		windwavy="0"
-		file="data\models\Goods\keys\safecode\code2.gam" />
-
-	<model
-		id="safecode3"
-		shadow="0"
-		shadowVolume="0"
-		windwavy="0"
-		file="data\models\Goods\keys\safecode\code3.gam" />
-
-	<model
-		id="safecode4"
-		shadow="0"
-		shadowVolume="0"
-		windwavy="0"
-		file="data\models\Goods\keys\safecode\code4.gam" />
-
-	<model
-		id="safecode5"
-		shadow="0"
-		shadowVolume="0"
-		windwavy="0"
-		file="data\models\Goods\keys\safecode\code5.gam" />
-
-	<model
-		id="safecode6"
-		shadow="0"
-		shadowVolume="0"
-		windwavy="0"
-		file="data\models\Goods\keys\safecode\code6.gam" />
-
-	<model
-		id="safecode7"
-		shadow="0"
-		shadowVolume="0"
-		windwavy="0"
-		file="data\models\Goods\keys\safecode\code7.gam" />
-
-	<model
-		id="safecode8"
-		shadow="0"
-		shadowVolume="0"
-		windwavy="0"
-		file="data\models\Goods\keys\safecode\code8.gam" />
-
-	<model
-		id="safecode9"
-		shadow="0"
-		shadowVolume="0"
-		windwavy="0"
-		file="data\models\Goods\keys\safecode\code9.gam" />
-
-	<model
-		id="safecode10"
-		shadow="0"
-		shadowVolume="0"
-		windwavy="0"
-		file="data\models\Goods\keys\safecode\code10.gam" />
+		file="data\models\Goods\quest_items\search_data_doc\search_data.gam" />
 
 <!-- masks -->
 	<model

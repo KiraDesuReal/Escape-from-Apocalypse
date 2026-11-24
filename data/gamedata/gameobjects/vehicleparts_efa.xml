@@ -377,7 +377,7 @@
 			NodeScale	= "1 1 1"
 
 			Price				= "1"
-			RepairCoef			= "0.15"
+			RepairCoef			= "2"
 			Mass		= "1.0"
 			MaxHealth	= "3500" 
 			MaxFuel	= "280"
@@ -398,7 +398,7 @@
 			NodeScale	= "1 1 1"
 
 			Price				= "1"
-			RepairCoef			= "0.15"
+			RepairCoef			= "2"
 			Mass		= "1.0"
 			MaxHealth	= "3500"
 			MaxFuel	= "280"
@@ -433,6 +433,10 @@
 			ModelFile	= "TigrChassis"
 			ResourceType	= "TIGR_CHASSIS"
 			NodeScale	= "1 1 1"
+
+			Price				= "1"
+			RepairCoef			= "2"
+
 			Mass		= "30.0"
 			MaxHealth	= "1250" 
 			MaxFuel	= "136" 
@@ -666,7 +670,7 @@
 			MaxTorque			= "200"
 
 			Price				= "250000"
- 			RepairCoef			= "0.6"
+ 			RepairCoef			= "0.21"
         	FuelConsumption                 = "0.4"
             EngineHighSound		= "ET_S_ENGINE_BRDM2"
 			MaxSpeed			= "125.0"
@@ -702,7 +706,7 @@
 			MaxTorque			= "200"
 
 			Price				= "250000"
- 			RepairCoef			= "0.6"
+ 			RepairCoef			= "0.21"
         	FuelConsumption                 = "0.3"
             EngineHighSound		= "ET_S_ENGINE_BRDM2"
 			MaxSpeed			= "125.0"
@@ -740,6 +744,7 @@
 			BlowEffect	= "ET_PS_VEH_PART_BLOW_SMALL_CAB"
 			MaxTorque			= "100"
 			Price				= "100000"	
+			RepairCoef			= "0.3"
 			MaxSpeed			= "140.0"
 			LoadPoints			= "LP_SML01 LP_BIG01"
 			FuelConsumption     = "1" >

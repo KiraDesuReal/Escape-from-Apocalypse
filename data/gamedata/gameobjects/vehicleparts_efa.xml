@@ -649,11 +649,10 @@
 				<GroupsHealth
 					Main   = "0" 
 					Breakable1   = "0.3"	
-				    Breakable2   = "0.3"
-					Breakable3   = "0.3"
+				    Breakable2  = "0.3"
+					Breakable3  = "0.3"
 					Breakable4   = "0.3"
 					Breakable5   = "0.3"
-					Breakable6   = "0.3"
 				/>
 		</Prototype>
 
@@ -2973,21 +2972,8 @@
 	<Folder Name = "Wheels">
 		<Prototype
 			Class			= "Wheel"
-			Name			= "ChevroleCarWheel_L_01"
-			ModelFile		= "ChevroleCarWheel_L_01"
-			NodeScale		= "1 1 1"
-			Mass			= "10"
-			SuspensionModelFile	= "ChevroleSusp01"
-			SuspensionCFM	= "0.002"
-			SuspensionERP		= "0.25"
-			SuspensionRange	= "0.15"
-			mU			= "1.0" 
-			EffectType		= "SMALLWHEEL" />
-
-		<Prototype
-			Class			= "Wheel"
-			Name			= "ChevroleCarWheel_R_01"
-			ModelFile		= "ChevroleCarWheel_R_01"
+			Name			= "ChevroleCarWheel"
+			ModelFile		= "ChevroleCarWheel"
 			NodeScale		= "1 1 1"
 			Mass			= "10"
 			SuspensionModelFile	= "ChevroleSusp01"

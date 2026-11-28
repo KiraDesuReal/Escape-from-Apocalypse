@@ -473,10 +473,10 @@
 
 		MassSize		= "6 1 3"
 		MassTranslation		= "0 -2.0 -0.2" 
-		DestroyEffectPiercing	= "ET_PS_SECTARIANS_EXP"
-		DestroyEffectBlast	= "ET_PS_SECTARIANS_EXP"
-		DestroyEffectEnergy	= "ET_PS_SECTARIANS_EXP"
-		DestroyEffectWater	= "ET_PS_SECTARIANS_EXP"
+		DestroyEffectPiercing	= "ET_PS_VEH_EXP1_MED"
+		DestroyEffectBlast	= "ET_PS_VEH_EXP2_MED"
+		DestroyEffectEnergy	= "ET_PS_VEH_EXP3_MED"
+		DestroyEffectWater	= "ET_PS_VEH_EXP2_MED"
 
 		Abstract 		= "true"	>
 
@@ -681,10 +681,10 @@
 
 		MassSize		= "10 1 5"
 		MassTranslation		= "0 -1.6 0"
-		DestroyEffectPiercing	= "ET_PS_SECTARIANS_EXP"
-		DestroyEffectBlast	= "ET_PS_SECTARIANS_EXP"
-		DestroyEffectEnergy	= "ET_PS_SECTARIANS_EXP"
-		DestroyEffectWater	= "ET_PS_SECTARIANS_EXP"
+		DestroyEffectPiercing	= "ET_PS_VEH_EXP1_MED"
+		DestroyEffectBlast	= "ET_PS_VEH_EXP2_MED"
+		DestroyEffectEnergy	= "ET_PS_VEH_EXP3_MED"
+		DestroyEffectWater	= "ET_PS_VEH_EXP2_MED"
 
 		Abstract 		= "true"	>
 
@@ -1584,10 +1584,10 @@
 		DriftCoeff		= "0.05"
 		MassSize		= "4 1 2"
 		MassTranslation		= "0 -1.4 0"
-		DestroyEffectPiercing	= "ET_PS_SECTARIANS_EXP"
-		DestroyEffectBlast	= "ET_PS_SECTARIANS_EXP"
-		DestroyEffectEnergy	= "ET_PS_SECTARIANS_EXP"
-		DestroyEffectWater	= "ET_PS_SECTARIANS_EXP"
+		DestroyEffectPiercing	= "ET_PS_VEH_EXP1_MED"
+		DestroyEffectBlast	= "ET_PS_VEH_EXP2_MED"
+		DestroyEffectEnergy	= "ET_PS_VEH_EXP3_MED"
+		DestroyEffectWater	= "ET_PS_VEH_EXP2_MED"
 
 		AdditionalWheelsHover = "0.2"
 
@@ -1605,10 +1605,10 @@
 		</Parts>
 
 		<Wheels>
-			<Wheel Prototype = "ChevroleCarWheel_L_01" steering = "correct" />
-			<Wheel Prototype = "ChevroleCarWheel_R_01" steering = "correct" />
-			<Wheel Prototype = "ChevroleCarWheel_L_01" />
-			<Wheel Prototype = "ChevroleCarWheel_R_01" />
+			<Wheel Prototype = "ChevroleCarWheel" steering = "correct" />
+			<Wheel Prototype = "ChevroleCarWheel" steering = "correct" />
+			<Wheel Prototype = "ChevroleCarWheel" />
+			<Wheel Prototype = "ChevroleCarWheel" />
 		</Wheels>
 	</Prototype>
 

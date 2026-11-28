@@ -3119,14 +3119,14 @@
 	<model
 		id="big_crag_1"
 		file="data\models\nature\region1\stones\big_crag_1.gam"
-		shadow="0"
+		shadow="1"
 		windwavy="0"
 		trans="0" />
 
 	<model
 		id="big_crag_2"
 		file="data\models\nature\region1\stones\big_crag_2.gam"
-		shadow="0"
+		shadow="1"
 		windwavy="0"
 		passable="1"
 		trans="0" />
@@ -3134,70 +3134,70 @@
 	<model
 		id="big_crag_3"
 		file="data\models\nature\region1\stones\big_crag_3.gam"
-		shadow="0"
+		shadow="1"
 		windwavy="0"
 		trans="0" />
 
 	<model
 		id="big_crag_4"
 		file="data\models\nature\region1\stones\big_crag_4.gam"
-		shadow="0"
+		shadow="1"
 		windwavy="0"
 		trans="0" />
 
 	<model
 		id="big_crag_5"
 		file="data\models\nature\region1\stones\big_crag_5.gam"
-		shadow="0"
+		shadow="1"
 		windwavy="0"
 		trans="0" />
 
 	<model
 		id="big_crag_6"
 		file="data\models\nature\region1\stones\big_crag_6.gam"
-		shadow="0"
+		shadow="1"
 		windwavy="0"
 		trans="0" />
 
 	<model
 		id="big_crag_7"
 		file="data\models\nature\region1\stones\big_crag_7.gam"
-		shadow="0"
+		shadow="1"
 		windwavy="0"
 		trans="0" />
 
 	<model
 		id="big_crag_8"
 		file="data\models\nature\region1\stones\big_crag_8.gam"
-		shadow="0"
+		shadow="1"
 		windwavy="0"
 		trans="0" />
 
 	<model
 		id="big_crag_9"
 		file="data\models\nature\region1\stones\big_crag_9.gam"
-		shadow="0"
+		shadow="1"
 		windwavy="0"
 		trans="0" />
 
 	<model
 		id="big_crag_10"
 		file="data\models\nature\region1\stones\big_crag_10.gam"
-		shadow="0"
+		shadow="1"
 		windwavy="0"
 		trans="0" />
 
 	<model
 		id="big_crag_11"
 		file="data\models\nature\region1\stones\big_crag_11.gam"
-		shadow="0"
+		shadow="1"
 		windwavy="0"
 		trans="0" />
 
 	<model
 		id="big_crag_12"
 		file="data\models\nature\region1\stones\big_crag_12.gam"
-		shadow="0"
+		shadow="1"
 		windwavy="0"
 		trans="0" />
 
@@ -17419,7 +17419,7 @@
 				id="LP_GLOW03"
 				effect_id="ET_PS_GLOW"
 				restartOnAnimationChange="0" />
-				
+
 			<lp
 				id="LP_LIGHT01"
 				effect_id="ET_PS_HLIGHT"
@@ -17429,7 +17429,7 @@
 				id="LP_LIGHT02"
 				effect_id="ET_PS_HLIGHT"
 				restartOnAnimationChange="0" />
-				
+
 			<lp
 				id="LP_LIGHT03"
 				effect_id="ET_PS_HLIGHT"
@@ -17439,7 +17439,7 @@
 				id="LP_LIGHT04"
 				effect_id="ET_PS_HLIGHT"
 				restartOnAnimationChange="0" />
-				
+			
 			<lp
 				id="LP_LIGHT05"
 				effect_id="ET_PS_HLIGHT"
@@ -17449,7 +17449,7 @@
 				id="LP_LIGHT06"
 				effect_id="ET_PS_HLIGHT"
 				restartOnAnimationChange="0" />
-
+				
 			<lp
 				id="LP_PROJECTOR"
 				effect_id="ET_PS_PROJECTOR_SCOUT_CAB03"
@@ -17458,38 +17458,11 @@
 	</model>
 
 	<model
-		id="ChevroleCarWheel_L_01"
+		id="ChevroleCarWheel"
 		shadow="1"
 		shadowVolume="1"
 		windwavy="0"
-		file="data\models\vehicles_efa\car_sectanian\w_l_01.gam">
-		<action
-			name="DEATH1"
-			skin="8">
-			<lp
-				id="8"
-				effect_id="ET_PS_VEH_EXP_WHEEL_SMALL"
-				restartOnAnimationChange="1"
-				ImmediateRemove="0" />
-		</action>
-
-		<action
-			name="DEATH2"
-			skin="8">
-			<lp
-				id="8"
-				effect_id="ET_PS_VEH_EXP_WHEEL1_SMALL"
-				restartOnAnimationChange="1"
-				ImmediateRemove="0" />
-		</action>
-	</model>
-
-	<model
-		id="ChevroleCarWheel_R_01"
-		shadow="1"
-		shadowVolume="1"
-		windwavy="0"
-		file="data\models\vehicles_efa\car_sectanian\w_r_01.gam">
+		file="data\models\vehicles_efa\car_sectanian\whell.gam">
 		<action
 			name="DEATH1"
 			skin="8">
@@ -20154,7 +20127,7 @@
 	<model
 		id="crag_copped_1"
 		file="data\models\nature\region1\crag\crag_copped_1.gam"
-		shadow="0"
+		shadow="1"
 		shadowVolume="1"
 		windwavy="0"
 		trans="0" />
@@ -20162,7 +20135,7 @@
 	<model
 		id="crag_copped_2"
 		file="data\models\nature\region1\crag\crag_copped_2.gam"
-		shadow="0"
+		shadow="1"
 		shadowVolume="0"
 		windwavy="0"
 		trans="0" />
@@ -20170,7 +20143,7 @@
 	<model
 		id="crag_copped_3"
 		file="data\models\nature\region1\crag\crag_copped_1.gam"
-		shadow="0"
+		shadow="1"
 		shadowVolume="0"
 		windwavy="0"
 		trans="0" />
@@ -20178,7 +20151,7 @@
 	<model
 		id="crag_copped_4"
 		file="data\models\nature\region1\crag\crag_copped_4.gam"
-		shadow="0"
+		shadow="1"
 		shadowVolume="0"
 		windwavy="0"
 		trans="0" />
@@ -20186,7 +20159,7 @@
 	<model
 		id="crag_copped_5"
 		file="data\models\nature\region1\crag\crag_copped_5.gam"
-		shadow="0"
+		shadow="1"
 		shadowVolume="0"
 		windwavy="0"
 		trans="0" />
@@ -20194,7 +20167,7 @@
 	<model
 		id="crag_copped_6"
 		file="data\models\nature\region1\crag\crag_copped_6.gam"
-		shadow="0"
+		shadow="1"
 		shadowVolume="0"
 		windwavy="0"
 		trans="0" />
@@ -20202,7 +20175,7 @@
 	<model
 		id="crag_copped_7"
 		file="data\models\nature\region1\crag\crag_copped_7.gam"
-		shadow="0"
+		shadow="1"
 		shadowVolume="0"
 		windwavy="0"
 		trans="0" />
@@ -20210,7 +20183,7 @@
 	<model
 		id="crag_copped_8"
 		file="data\models\nature\region1\crag\crag_copped_8.gam"
-		shadow="0"
+		shadow="1"
 		shadowVolume="0"
 		windwavy="0"
 		trans="0" />
@@ -20218,7 +20191,7 @@
 	<model
 		id="r2_crag_copped_1"
 		file="data\models\nature\region2\crag\crag_copped_1.gam"
-		shadow="0"
+		shadow="1"
 		shadowVolume="0"
 		windwavy="0"
 		trans="0" />
@@ -20226,7 +20199,7 @@
 	<model
 		id="r2_crag_copped_2"
 		file="data\models\nature\region2\crag\crag_copped_2.gam"
-		shadow="0"
+		shadow="1"
 		shadowVolume="0"
 		windwavy="0"
 		trans="0" />
@@ -20234,7 +20207,7 @@
 	<model
 		id="r2_crag_copped_3"
 		file="data\models\nature\region2\crag\crag_copped_3.gam"
-		shadow="0"
+		shadow="1"
 		shadowVolume="0"
 		windwavy="0"
 		trans="0" />
@@ -20242,7 +20215,7 @@
 	<model
 		id="r2_crag_copped_4"
 		file="data\models\nature\region2\crag\crag_copped_4.gam"
-		shadow="0"
+		shadow="1"
 		shadowVolume="0"
 		windwavy="0"
 		trans="0" />
@@ -20250,7 +20223,7 @@
 	<model
 		id="r2_crag_copped_5"
 		file="data\models\nature\region2\crag\crag_copped_5.gam"
-		shadow="0"
+		shadow="1"
 		shadowVolume="0"
 		windwavy="0"
 		trans="0" />
@@ -20258,7 +20231,7 @@
 	<model
 		id="r2_crag_copped_6"
 		file="data\models\nature\region2\crag\crag_copped_6.gam"
-		shadow="0"
+		shadow="1"
 		shadowVolume="0"
 		windwavy="0"
 		trans="0" />
@@ -20266,7 +20239,7 @@
 	<model
 		id="r2_crag_copped_7"
 		file="data\models\nature\region2\crag\crag_copped_7.gam"
-		shadow="0"
+		shadow="1"
 		shadowVolume="0"
 		windwavy="0"
 		trans="0" />
@@ -20274,7 +20247,7 @@
 	<model
 		id="r2_crag_copped_8"
 		file="data\models\nature\region2\crag\crag_copped_8.gam"
-		shadow="0"
+		shadow="1"
 		shadowVolume="0"
 		windwavy="0"
 		trans="0" />

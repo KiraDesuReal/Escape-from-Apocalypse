@@ -244,11 +244,11 @@ function GiveGunsForPMC(vehicle)
 	local sidegun={"hunterSideGun","mrakSideGun"}
 	local side_random = 0
 
-	local player = GetVar("PlayerCar").AsString
-	if player == "Molokovoz" then
+	local level = GetLevelPlayerCarForSpawnPMC()
+	if level == 2 then
 		side_random = 0
 		table.insert(biggun, "rainmetal01")
-	elseif player == "Ural" or player == "Belaz" or player == "Mirotvorec" or player == "Cruiser" then
+	elseif level >= 3 then
 		table.insert(biggun, "flag01")
 		table.insert(biggun, "rainmetal01")
 		if random(3) == 1 then table.insert(biggun, "hurricane01") end
@@ -1858,7 +1858,7 @@ function GetItemWeight(item)
 	if item == "item_zagustin" then r = 25 end
 
 	if item == "item_airfilter" then r = 6 end
-	if item == "item_ananaga" then r = 3 end
+	if item == "item_ananaga" then r = 0.5 end
 	if item == "item_emre_kara" then r = 40 end
 	if item == "item_filter" then r = 70 end
 	if item == "item_fitanyashka" then r = 30 end
@@ -2863,18 +2863,21 @@ end
 -- Возвращает имя профиля игрока (Автор скрипта: E Jet)
 function GetProfileName()
 	local ProfileName
-	local LOGs = io.open("exmachina.log", "r+")
-	for logLine in LOGs:lines() do
-		local ProfileFND = string.find(logLine, 'Profile ')
-		if ProfileFND then
-			local ProfileFNDot = string.find(logLine, 'Profile "')
-			local ProfileFNDdo = string.find(logLine, '" set')
-			ProfileName = string.sub(logLine, ProfileFNDot+9, ProfileFNDdo-1)
-			ProfileName = tostring(ProfileName)
+	local path = "exmachina.log"
+	if FileExists(path) then
+		local LOGs = io.open(path, "r+")
+		for logLine in LOGs:lines() do
+			local ProfileFND = string.find(logLine, 'Profile ')
+			if ProfileFND then
+				local ProfileFNDot = string.find(logLine, 'Profile "')
+				local ProfileFNDdo = string.find(logLine, '" set')
+				ProfileName = string.sub(logLine, ProfileFNDot+9, ProfileFNDdo-1)
+				ProfileName = tostring(ProfileName)
+			end
 		end
+		LOGs:close()
+		return ProfileName
 	end
-	LOGs:close()
-	return ProfileName
 end
 
 -- Функция удаляет объект из таблицы
@@ -2913,7 +2916,7 @@ end
 
 -- Обновление ежедневных заданий
 function UpdateDailyQuests()
-	local day = strsub(os.date(), 4, 5)
+	local day = tonumber(os.date("%d"))
 	if not(GetVar("DailyUpdated").AsString == day) then
 		local quests = {"q_daily_kill_pmc", "q_daily_kill_scav", "q_daily_extract"}
 		local traiders = {"PRAPOR", "TERAPIST", "MECHANIK"}
@@ -3369,25 +3372,28 @@ end
 -- Возвращает бинды из keybindings.lua в профиле игрока
 function GetKeyBind(name)
 	local Key
-	local path = "data/profiles/"..GetProfileName().."/keybindings.lua"
-	local exsits = FileExists(path)
-	if exsits then
-		local file = io.open(path, "r+")
-		for logLine in file:lines() do
-			local find = string.find(logLine, name)
-			if find then
-				local s1 = string.find(logLine, 'KEY_')
-				if s1 then
-					s1 = tostring(string.sub(logLine, s1))
-					local s2 = string.find(s1, '"')
-					if s2 then
-						Key = tostring(string.sub(s1, 1, s2-1))
+	local profileName = GetProfileName()
+	if profileName then
+		local path = "data/profiles/"..profileName.."/keybindings.lua"
+		local exsits = FileExists(path)
+		if exsits then
+			local file = io.open(path, "r+")
+			for logLine in file:lines() do
+				local find = string.find(logLine, name)
+				if find then
+					local s1 = string.find(logLine, 'KEY_')
+					if s1 then
+						s1 = tostring(string.sub(logLine, s1))
+						local s2 = string.find(s1, '"')
+						if s2 then
+							Key = tostring(string.sub(s1, 1, s2-1))
+						end
 					end
 				end
 			end
+			file:close()
+			return Key
 		end
-		file:close()
-		return Key
 	end
 end
 
@@ -3683,6 +3689,25 @@ function Brdm2_Sight()
 			end
 		end
 	end
+end
+
+-- Возвращает "условный" уровень машины игрока для спавна ЧВК
+function GetLevelPlayerCarForSpawnPMC()
+	local level = 1
+	local pl = GetPlayerVehicle()
+	if pl then
+		local chassis = pl:GetChassis():GetProperty("Prototype").AsString
+		if chassis then
+			if strsub(chassis, 1, 9) == "molokovoz" then level = 2 end
+			if strsub(chassis, 1, 4) == "ural" then level = 3 end
+			if strsub(chassis, 1, 5) == "belaz" then level = 4 end
+			if strsub(chassis, 1, 10) == "mirotvorec" then level = 5 end
+			if strsub(chassis, 1, 7) == "cruiser" then level = 3 end
+			if strsub(chassis, 1, 5) == "brdm2" then level = 3 end
+			if strsub(chassis, 1, 4) == "tigr" then level = 2 end
+		end
+	end
+	return level
 end
 
 

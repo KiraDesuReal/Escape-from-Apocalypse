@@ -337,9 +337,9 @@
 	<trigger Name="Events" active="1">
 		<event	timeout="0"		eventid="GE_TIME_PERIOD" />
 		<script>
-			local day = tonumber(strsub(os.date(), 4, 5))
-			local month = tonumber(strsub(os.date(), 1, 2))
-			local year = tonumber(strsub(os.date(), 7, 8))
+			local day = tonumber(os.date("%d"))
+			local month = tonumber(os.date("%m"))
+			local year = tonumber(os.date("%y"))
 
 			if IsUserInfoLineExists("Season") and ReadValueUserInfo("UserTimeYear") == "1" then 
 				SEASON = ReadValueUserInfo("Season")

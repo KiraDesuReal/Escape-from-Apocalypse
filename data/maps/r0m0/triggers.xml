@@ -967,7 +967,7 @@
 		--новогодн€€ Єлка
 			if EVENT == "NEW_YEAR" then
 				if GetVar("ChristmasTree_Builden").AsInt == 2 then
-					if getObj("ChristmasGift") == nil and GetVar("GetChristmasGift").AsInt ~= tonumber(strsub(os.date(), 4, 5)) then
+					if getObj("ChristmasGift") == nil and GetVar("GetChristmasGift").AsInt ~= tonumber(os.date("%d")) then
 						TActivate("CreateChristmasGift")
 					end
 				end
@@ -3753,8 +3753,7 @@
 		<event timeout="0" eventid="GE_TIME_PERIOD" />
 		<script>
 			if ReadValueUserInfo("UserTimeYear") ~= "1" then
-				local day = tonumber(strsub(os.date(), 4, 5))
-				local month = tonumber(strsub(os.date(), 1, 2))
+				local month = tonumber(os.date("%m"))
 
 				if month == 12 or month == 1 or month == 2 then SEASON = "WINTER" TActivate("WinterWeather") end
 				if month == 3 or month == 4 or month == 5 then SEASON = "SPRING" TActivate("SpringWeather") end
@@ -5579,12 +5578,12 @@
 	<trigger Name="SetDate" active="0">
 		<event timeout="0" eventid="GE_TIME_PERIOD" />
 		<script>
-			local mouth = strsub(os.date(), 1, 2)
-			local day = strsub(os.date(), 4, 5)
-			local year = strsub(os.date(), 7, 8)
-			local clock = strsub(os.date(), 10, 17)
+			local day = tonumber(os.date("%d"))
+			local month = tonumber(os.date("%m"))
+			local year = tonumber(os.date("%y"))
+			local clock = tostring(os.date("%X"))
 
-			local msg = day.."."..mouth..".20"..year.." "..clock
+			local msg = day.."."..month..".20"..year.." "..clock
 			SetVar("Date", msg)
 			trigger:Deactivate()
 		</script>
@@ -7089,9 +7088,9 @@
 	<trigger Name="Events" active="0">
 		<event	timeout="0"		eventid="GE_TIME_PERIOD" />
 		<script>
-			local day = tonumber(strsub(os.date(), 4, 5))
-			local month = tonumber(strsub(os.date(), 1, 2))
-			local year = tonumber(strsub(os.date(), 7, 8))
+			local day = tonumber(os.date("%d"))
+			local month = tonumber(os.date("%m"))
+			local year = tonumber(os.date("%y"))
 
 			EVENT = nil
 	
@@ -7506,8 +7505,8 @@
 		<script>
 			local gift = getObj("ChristmasGift")
 			if gift == nil then
-				local day = tonumber(strsub(os.date(), 4, 5))
-				local month = tonumber(strsub(os.date(), 1, 2))
+				local day = tonumber(os.date("%d"))
+				local month = tonumber(os.date("%m"))
 				SetVar("GetChristmasGift", day)
 				if month == 12 and day >= 25 or month == 1 and day >= 1 and 10 >= day then 
 					if month == 1 and day == 10 then

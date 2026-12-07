@@ -542,6 +542,9 @@
 			SetVar("Multiplayer", 0)
 			SetVar("GachiMusicName", "0")
 
+			SetVar("PlayerEnergy", 100)
+			SetVar("PlayerWater", 100)
+
 		    trigger:Deactivate()
 		</script>
 	</trigger>
@@ -768,6 +771,9 @@
 			if PLAYER_BRDM2_ELEMENT_SELECT == nil then PLAYER_BRDM2_ELEMENT_SELECT = 0 end
 			if OPEN_TELEPORT_R5M1_GLOBAL == nil then OPEN_TELEPORT_R5M1_GLOBAL = 0 end
 
+			if PLAYER_ENERGY_GLOBAL == nil then PLAYER_ENERGY_GLOBAL = 100 end
+			if PLAYER_WATER_GLOBAL == nil then PLAYER_WATER_GLOBAL = 100 end
+
 			local newgame = ReadUserInfo("New")
 			if newgame then
 				local newgamenum = tonumber(ReadValueUserInfo("New"))
@@ -780,6 +786,8 @@
 			else
 				EditUserInfo("New", "NewGame: 1")
 			end
+
+			CreateKeyBindsFile()
 
 			trigger:Deactivate()
 		</script>
@@ -1048,6 +1056,8 @@
 
 			LOAD_MAP = 0
 
+			TActivate("RestoreEnergyAndWater")
+
 		--квестовые переменные
 			if Q_TESTING_MISSION_DIESCAVS then SetVar("q_testing_mission_DieScavs", Q_TESTING_MISSION_DIESCAVS) end
 
@@ -1152,6 +1162,10 @@
 		--r5m1
 			if PLAYER_BRDM2_ELEMENT_SELECT then SetVar("PlayerBrdm2_ElementSelect", PLAYER_BRDM2_ELEMENT_SELECT) end
 			if OPEN_TELEPORT_R5M1_GLOBAL then SetVar("OpenTeleport", OPEN_TELEPORT_R5M1_GLOBAL) end
+
+		--игрок
+			if PLAYER_ENERGY_GLOBAL then SetVar("PlayerEnergy", PLAYER_ENERGY_GLOBAL) end
+			if PLAYER_WATER_GLOBAL then SetVar("PlayerWater", PLAYER_WATER_GLOBAL) end
 
 		</script>
 	</trigger>
@@ -5622,6 +5636,28 @@
 		</script>
 	</trigger>
 
+<!-- ¬осстановление энергии и воды -->
+	<trigger Name="RestoreEnergyAndWater" active="0">
+		<event eventid="GE_OBJECT_IN_LOCATION" ObjName="Timer_loc" />
+		<script>
+			trigger:IncCount()
+			local count = trigger:GetCount()
+
+			if 0 >= GetVar("PlayerEnergy").AsFloat then SetVar("PlayerEnergy", 1) end
+			if 0 >= GetVar("PlayerWater").AsFloat then SetVar("PlayerWater", 1) end
+
+			local second = 10
+			if GetVar("Garage_Builden").AsInt == 1 then second = 3 end
+
+			if count >= second then
+				AddEnergyAndWaterToPlayer("energy", "+", 1)
+				AddEnergyAndWaterToPlayer("water", "+", 1)
+				trigger:Deactivate() 
+				TActivate("RestoreEnergyAndWater")
+			end	
+		</script>
+	</trigger>
+
 <!-- ¬ыход/очистка карты -->
 	<trigger Name="ExitMap" active="0">
 		<event timeout="0" eventid="GE_TIME_PERIOD" />
@@ -5827,6 +5863,8 @@
 				end
 			end
 
+			TDeactivate("RestoreEnergyAndWater")
+
 		--квестовые переменные
 			if Q_TESTING_MISSION_DIESCAVS then Q_TESTING_MISSION_DIESCAVS = GetVar("q_testing_mission_DieScavs").AsInt end
 
@@ -5936,6 +5974,10 @@
 		--r5m1
 			if PLAYER_BRDM2_ELEMENT_SELECT then PLAYER_BRDM2_ELEMENT_SELECT = GetVar("PlayerBrdm2_ElementSelect").AsString end
 			if OPEN_TELEPORT_R5M1_GLOBAL then OPEN_TELEPORT_R5M1_GLOBAL = GetVar("OpenTeleport").AsInt end
+
+		--игрок
+			if PLAYER_ENERGY_GLOBAL then PLAYER_ENERGY_GLOBAL = GetVar("PlayerEnergy").AsFloat end
+			if PLAYER_WATER_GLOBAL then PLAYER_WATER_GLOBAL = GetVar("PlayerWater").AsFloat end
 		
 			trigger:Deactivate()
 		</script>

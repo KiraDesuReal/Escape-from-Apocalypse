@@ -87,6 +87,14 @@
 	<trigger Name="cutTimeRaid" active="0">
 		<event 	timeout="1"		eventid="GE_TIME_PERIOD" />
 		<script>
+			TActivate("cutTimeRaid1")
+			trigger:Deactivate()
+		</script>
+	</trigger>
+
+	<trigger Name="cutTimeRaid1" active="0">
+		<event 	timeout="0"		eventid="GE_TIME_PERIOD" />
+		<script>
 			local Plf = GetPlayerVehicle()
 			local PlfID = GetPlayerVehicleId()
 			local PlfCoor = Plf:GetPosition()
@@ -98,16 +106,30 @@
 
 			Plf:SetCustomLinearVelocity(0)
 			Plf:SetThrottle(0)
-	
-			FlyAround(1, 0, 15, 7, PlfCoor, PlfID, 1, 1)
+			
+			if GetVar("PlayerIntoxic").AsInt == 999 then
+				Fly("start_game", CINEMATIC_NO_AIM, 0, 1, 1, 0)
+				FlyAround(1, 0, 15, 8, PlfCoor, PlfID, 0, 1)
+			else
+				FlyAround(1, 0, 15, 7, PlfCoor, PlfID, 1, 1)
+			end
+			
 			StartCinematic()
-			UpdateCinematic(1)
 
-			AddCinematicMessage(1,0)
+			if GetVar("PlayerIntoxic").AsInt == 999 then
+				AddCinematicMessage(77773, 0)
+				TActivate("cutTimeRaid_msg")
+			else
+				AddCinematicMessage(1,0)
+			end
 
 			TActivate("cutTimeRaid_End")
 			TDeactivate("IfChargeCar")
 			TDeactivate("ItemsUse")
+			TDeactivate("AddEnergyToPlayer")
+			TDeactivate("AddWaterToPlayer")
+			TDeactivate("IfEnergyAndWater0")
+			TDeactivate("PlayerIntoxicationCount")
 			if not(GetVar("PlayerBelong").AsString == "SCAV") then TActivate("IfPlayerDieForQuest") end 
 			
 			if getObj("ShturmanBoss_vehicle_0") then 
@@ -116,7 +138,15 @@
 				local barrier = getObj("player_brdm2_barrier")
 				if barrier then barrier:Remove() end
 			end
-	
+			trigger:Deactivate()
+		</script>
+	</trigger>
+
+	<trigger Name="cutTimeRaid_msg" active="0">
+		<event 	timeout="3" eventid="GE_TIME_PERIOD" />
+		<script>
+			RuleConsole("g_postEffect cinematicEnd")
+			AddCinematicMessage(1,0)
 			trigger:Deactivate()
 		</script>
 	</trigger>
@@ -142,6 +172,7 @@
 				end
 			end
 
+			TDeactivate("cutTimeRaid_msg")
 			TActivate("ExitFadeEffect")
 		
 			trigger:Deactivate()
@@ -189,6 +220,7 @@
 <!-- Фейк смерть игрока -->
 	<trigger Name="FakePlayerDead" active="0">
 		<script>
+			if GetVar("PlayerIntoxic").AsInt > 0 then RuleConsole("g_postEffect cinematicEnd") end
 			TActivate("PlayerCarConfiguration")
 			TActivate("cutPlayerDead")
 			TActivate("DeactivateAllExits")
@@ -198,6 +230,10 @@
 			if not(GetVar("PlayerBelong").AsString == "SCAV") then TActivate("IfPlayerDieForQuest") end 
 			TDeactivate("DotShoot")
 			TDeactivate("ItemsUse")
+			TDeactivate("AddEnergyToPlayer")
+			TDeactivate("AddWaterToPlayer")
+			TDeactivate("IfEnergyAndWater0")
+			TDeactivate("PlayerIntoxicationCount")
 			getObj("DotShoot"):DelEvent("GE_UNDER_ATTACK")
 			if getObj("ShturmanBoss_vehicle_0") then 
 				TActivate("BossRemove") 
@@ -301,7 +337,7 @@
 			RestoreAllToleranceStatus()
 			DisableGodMode()
 
-			PassToMap("r0m0", "FromLocation", -1, true)
+			--PassToMap("r0m0", "FromLocation", -1, true)
 
 			trigger:Deactivate()
 		</script>
@@ -527,11 +563,16 @@
 		<script>
 			trigger:IncCount()
 			local count = trigger:GetCount()
-			local vol = tonumber(GetConfigParameter("mus_Volume"))
-			if vol ~= 0 then
-				if count ~= 100 then
-					if vol-count > -1 then
-						RuleConsole("mus_Volume "..vol-count)
+			local parameter = GetConfigParameter("mus_Volume")
+			if parameter then
+				local vol = tonumber(parameter)
+				if vol ~= 0 then
+					if count ~= 100 then
+						if vol-count > -1 then
+							RuleConsole("mus_Volume "..vol-count)
+						else
+							trigger:Deactivate()
+						end
 					else
 						trigger:Deactivate()
 					end
@@ -579,10 +620,15 @@
 		<script>
 			trigger:IncCount()
 			local count = trigger:GetCount()
-			local vol = tonumber(GetConfigParameter("mus_Volume"))
-			if vol ~= 0 then
-				RuleConsole("mus_Volume "..count)
-				if count >= vol then
+			local parameter = GetConfigParameter("mus_Volume")
+			if parameter then
+				local vol = tonumber(parameter)
+				if vol ~= 0 then
+					RuleConsole("mus_Volume "..count)
+					if count >= vol then
+						trigger:Deactivate()
+					end
+				else
 					trigger:Deactivate()
 				end
 			else
@@ -793,6 +839,16 @@
 			
 			RestoreAllToleranceStatus()
 			SetCameraBehindPlayerVehicle()
+			trigger:Deactivate()
+		</script>
+	</trigger>
+
+<!-- Затемнение при опьянении -->
+	<trigger Name="PlayerIntoxic_FadeFx" active="0">
+		<event 	timeout="0" eventid="GE_TIME_PERIOD" />
+		<script>
+			SetVar("PlayerIntoxic", 999)
+			TActivate("cutTimeRaid1")
 			trigger:Deactivate()
 		</script>
 	</trigger>

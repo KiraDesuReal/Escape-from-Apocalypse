@@ -691,4 +691,44 @@
 	<string
 		id="fm_press_horn_to_open_teleport"
 		value="Press the horn, to activate the teleporter." />
+
+	<string
+		id="fm_player_energy1"
+		value="You’re hungry! Find something to eat.|@ffffba00Energy: %1d" />
+
+	<string
+		id="fm_player_energy2"
+		value="You’re plagued by hunger! Quickly find something to eat.|@ffbb0c07Energy: %1d" />
+
+	<string
+		id="fm_player_energy3"
+		value="You’re suffering from intense hunger! Quickly find something to eat.|@ffbb0c07Energy: %1d" />
+
+	<string
+		id="fm_player_water1"
+		value="You’re thirsty! Find something to quench your thirst.|@ff0042ffHydration: %1d" />
+
+	<string
+		id="fm_player_water2"
+		value="You are starting to become dehydrated! Find something to quench your thirst.|@ffbb0c07Hydration: %1d" />
+
+	<string
+		id="fm_player_water3"
+		value="You’re dehydrated! Find something to quench your thirst.|@ffbb0c07Hydration: %1d" />
+
+	<string
+		id="fm_use_food1"
+		value="Used: %1p||@ffffba00Energy %2p @ffffba00(%3p@ffffba00)|@ff0042ffHydration %4p @ff0042ff(%5p@ff0042ff)" />
+
+	<string
+		id="fm_use_food2"
+		value="Used: %1p||@ffffba00Energy %2p @ffffba00(%3p@ffffba00)" />
+
+	<string
+		id="fm_use_food3"
+		value="Used: %1p||@ff0042ffHydration %2p @ff0042ff(%3p@ff0042ff)" />
+
+	<string
+		id="fm_use_alco"
+		value="Used: %1p||@ffffba00Energy %2p @ffffba00(%3p@ffffba00)|@ff0042ffHydration %4p @ff0042ff(%5p@ff0042ff)|@ffbb0c07Intoxication +%6d (%7d)" />
 </resource>

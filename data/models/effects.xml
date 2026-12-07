@@ -42,6 +42,10 @@
 		<Node name="Sound3" class="SgSoundSourceNode" id="S_USE_RELOAD_BALLON_TURBO" looped="0"/>
 	</Node>
 
+	<Node name="ET_S_USE_CRACKERS" class="SgNode">
+		<Node name="Sound3" class="SgSoundSourceNode" id="S_USE_CRACKERS" looped="0"/>
+	</Node>
+
 	<Node name="ET_PS_FUEL_PETROL_START" class="SgNode">
 		<Node name="noise" class="SgSoundSourceNode" id="S_FUEL_PETROL_START" looped="0" /> 
 	</Node>
@@ -3910,6 +3914,10 @@
 
 	<Node name="ET_PS_LENS_S3" class="SgNode">
 		<Node name="Object1" class="SgParticlesNode" id="PS_LENS_S3" psNumEmitterMesh="-1" /> 
+	</Node>
+
+	<Node name="ET_PS_LENS_S5" class="SgNode">
+		<Node name="Object1" class="SgParticlesNode" id="PS_LENS_S5" psNumEmitterMesh="-1" /> 
 	</Node>
 
 	<Node name="ET_PS_LENS_S1_PIRO1" class="SgNode">

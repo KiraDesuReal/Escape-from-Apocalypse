@@ -158,6 +158,11 @@
 		ModelFile		= "ET_PS_PROJECTOR_SPOTLIGHT2"/>
 
 	<Prototype
+		Class			= "LightObj"
+		Name			= "LightLensS5" 
+		ModelFile		= "ET_PS_LENS_S5"/>
+
+	<Prototype
 		Class="AffixGenerator"
 		Name="affixGeneratorForEnemiesGuns">
 		<!-- all affixes from each group, except the best affixes -->

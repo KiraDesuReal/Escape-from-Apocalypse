@@ -392,39 +392,39 @@
 
 	<string
 		id="scrap_metal_use_diz"
-		value="Sometimes you can make good truck spare parts out of the scraps of rusty metal. Some people also say that someone has learned how to melt rusty metal into steel ingots.||@ff904040Used if the vehicle's durability is 10% less than the maximum HP.||@ff23961bRestores +10% HP|@ffff5a00Restores +30% Armor" />
+		value="Sometimes you can make good truck spare parts out of the scraps of rusty metal. Some people also say that someone has learned how to melt rusty metal into steel ingots.||@ff904040Used if the vehicle's construction is 10% less than the maximum HP.||@ff23961bRestores +10% HP|@ffff5a00Restores +30% Armor" />
 	
 	<string
 		id="scrap_metal_use_ForSale_diz"
-		value="Sometimes you can make good truck spare parts out of the scraps of rusty metal. Some people also say that someone has learned how to melt rusty metal into steel ingots.||@ff904040Used if the vehicle's durability is 10% less than the maximum HP.||@ff23961bRestores +10% HP|@ffff5a00Restores +30% Armor" />
+		value="Sometimes you can make good truck spare parts out of the scraps of rusty metal. Some people also say that someone has learned how to melt rusty metal into steel ingots.||@ff904040Used if the vehicle's construction is 10% less than the maximum HP.||@ff23961bRestores +10% HP|@ffff5a00Restores +30% Armor" />
 	
 	<string
 		id="scrap_metal_use_insured_diz"
-		value="Sometimes you can make good truck spare parts out of the scraps of rusty metal. Some people also say that someone has learned how to melt rusty metal into steel ingots.||@ff904040Used if the vehicle's durability is 10% less than the maximum HP.||@ff23961bRestores +10% HP|@ffff5a00Restores +30% Armor" />
+		value="Sometimes you can make good truck spare parts out of the scraps of rusty metal. Some people also say that someone has learned how to melt rusty metal into steel ingots.||@ff904040Used if the vehicle's construction is 10% less than the maximum HP.||@ff23961bRestores +10% HP|@ffff5a00Restores +30% Armor" />
 
 	<string
 		id="machinery_use_diz"
-		value="Sometimes miners manage to dig up entire aggregates that look like they could be operational. With proper skill, they can be used to create truly valuable machinery.||@ff904040Used if the vehicle's durability is 25% less than the maximum HP.||@ff23961bRestores +25% HP|@ffff5a00Restores +20% Armor" />
+		value="Sometimes miners manage to dig up entire aggregates that look like they could be operational. With proper skill, they can be used to create truly valuable machinery.||@ff904040Used if the vehicle's construction is 25% less than the maximum HP.||@ff23961bRestores +25% HP|@ffff5a00Restores +20% Armor" />
 	
 	<string
 		id="machinery_use_insured_diz"
-		value="Sometimes miners manage to dig up entire aggregates that look like they could be operational. With proper skill, they can be used to create truly valuable machinery.||@ff904040Used if the vehicle's durability is 25% less than the maximum HP.||@ff23961bRestores +25% HP|@ffff5a00Restores +20% Armor" />
+		value="Sometimes miners manage to dig up entire aggregates that look like they could be operational. With proper skill, they can be used to create truly valuable machinery.||@ff904040Used if the vehicle's construction is 25% less than the maximum HP.||@ff23961bRestores +25% HP|@ffff5a00Restores +20% Armor" />
 
 	<string
 		id="machinery_use_ForSale_diz"
-		value="Sometimes miners manage to dig up entire aggregates that look like they could be operational. With proper skill, they can be used to create truly valuable machinery.||@ff904040Used if the vehicle's durability is 25% less than the maximum HP.||@ff23961bRestores +25% HP|@ffff5a00Restores +20% Armor" />
+		value="Sometimes miners manage to dig up entire aggregates that look like they could be operational. With proper skill, they can be used to create truly valuable machinery.||@ff904040Used if the vehicle's construction is 25% less than the maximum HP.||@ff23961bRestores +25% HP|@ffff5a00Restores +20% Armor" />
 
 	<string
 		id="electronics_use_diz"
-		value="The most advanced models of machines need delicate high-tech components. It's scary to think what will happen when the deposits of electronics run out.||@ff904040Used if the vehicle's durability is 40% less than the maximum HP.||@ff23961bRestores +40% HP|@ffff5a00Restores +10% Armor" />
+		value="The most advanced models of machines need delicate high-tech components. It's scary to think what will happen when the deposits of electronics run out.||@ff904040Used if the vehicle's construction is 40% less than the maximum HP.||@ff23961bRestores +40% HP|@ffff5a00Restores +10% Armor" />
 
 	<string
 		id="electronics_use_ForSale_diz"
-		value="The most advanced models of machines need delicate high-tech components. It's scary to think what will happen when the deposits of electronics run out.||@ff904040Used if the vehicle's durability is 40% less than the maximum HP.||@ff23961bRestores +40% HP|@ffff5a00Restores +10% Armor" />
+		value="The most advanced models of machines need delicate high-tech components. It's scary to think what will happen when the deposits of electronics run out.||@ff904040Used if the vehicle's construction is 40% less than the maximum HP.||@ff23961bRestores +40% HP|@ffff5a00Restores +10% Armor" />
 
 	<string
 		id="electronics_use_insured_diz"
-		value="The most advanced models of machines need delicate high-tech components. It's scary to think what will happen when the deposits of electronics run out.||@ff904040Used if the vehicle's durability is 40% less than the maximum HP.||@ff23961bRestores +40% HP|@ffff5a00Restores +10% Armor" />
+		value="The most advanced models of machines need delicate high-tech components. It's scary to think what will happen when the deposits of electronics run out.||@ff904040Used if the vehicle's construction is 40% less than the maximum HP.||@ff23961bRestores +40% HP|@ffff5a00Restores +10% Armor" />
 
 	<string
 		id="oil_use_diz"
@@ -927,27 +927,27 @@
 
 	<string
 		id="item_sugar_diz"
-		value="A packet of lump sugar. A rare commodity in these times of widespread food shortages." />
+		value="A packet of lump sugar. A rare commodity in these times of widespread food shortages.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +40|@ff0042ffHydration @ffbb0c07-40" />
 
 	<string
 		id="item_sausage_diz"
-		value="An appetizing sausage soaked in juicy juice." />
+		value="An appetizing sausage soaked in juicy juice.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +55|@ff0042ffHydration +5" />
 
 	<string
 		id="item_anechka_diz"
-		value="The most recognizable milk chocolate in the post-Soviet space." />
+		value="The most recognizable milk chocolate in the post-Soviet space.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +40|@ff0042ffHydration @ffbb0c07-15" />
 
 	<string
 		id="item_apocola_diz"
-		value="ApoCola is a sweet cola-flavored soda from a local soft drink manufacturer." />
+		value="ApoCola is a sweet cola-flavored soda from a local soft drink manufacturer.||@ff904040Used if hydration is 25 or lower.||@ffff5a00Energy +5|@ff0042ffHydration +20|@ff404040Energy consumption rate of @ff23961b-0.25 @ff404040over a period of @FF1D1D1D30 @ff404040seconds|Restores hydration levels" />
 
 	<string
 		id="item_bear_rations_diz"
-		value="This compact dry ration box contains everything needed to comfortably feed an adult in the most challenging conditions." />
+		value="This compact dry ration box contains everything needed to comfortably feed an adult in the most challenging conditions.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +70|@ff404040Energy consumption rate of @ff23961b-1 @ff404040over a period of @FF1D1D1D120 @ff404040seconds" />
 
 	<string
 		id="item_beer_diz"
-		value="The legendary drink on the streets of the Apocalypse." />
+		value="The legendary drink on the streets of the Apocalypse.||@ff904040Used if hydration is 25 or lower.||@ffff5a00Energy +10|@ff0042ffHydration +40|@ffbb0c07Intoxication +20" />
 
 	<string
 		id="item_coffeecan_diz"
@@ -955,23 +955,23 @@
 
 	<string
 		id="item_cookies_diz"
-		value="A box of oatmeal cookies. They go great with tea." />
+		value="A box of oatmeal cookies. They go great with tea.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +20|@ff0042ffHydration @ffbb0c07-5" />
 
 	<string
 		id="item_crackers_diz"
-		value="Army bread, harsh and merciless biscuits made with water from dry rations." />
+		value="Army bread, harsh and merciless biscuits made with water from dry rations.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +10|@ff0042ffHydration @ffbb0c07-5" />
 
 	<string
 		id="item_ebelya_diz"
-		value="Rye croutons «Ebelya», a favorite snack of teenagers and beer lovers." />
+		value="Rye croutons «Ebelya», a favorite snack of teenagers and beer lovers.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +15|@ff0042ffHydration @ffbb0c07-10|@ff404040Hydration consumption rate of @ffbb0c07+0.25 @ff404040over a period of @FF1D1D1D30 @ff404040seconds" />
 
 	<string
 		id="item_energycan_diz"
-		value="Although the jar looks like a battery, its ingredients are quite ordinary - caffeine, sugar, and flavorings." />
+		value="Although the jar looks like a battery, its ingredients are quite ordinary - caffeine, sugar, and flavorings.||@ff904040Used if hydration is 25 or lower.||@ffff5a00Energy +10|@ff0042ffHydration +20|@ff404040Energy consumption rate of @ff23961b-1 @ff404040over a period of @FF1D1D1D60 @ff404040seconds|Increases speed and torque on @ff23961b20% @ff404040over a period of @FF1D1D1D60 @ff404040seconds" />
 
 	<string
 		id="item_gorbusha_diz"
-		value="Canned pink salmon in a tin can." />
+		value="Canned pink salmon in a tin can.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +45|@ff0042ffHydration @ffbb0c07-5" />
 
 	<string
 		id="item_grechka_diz"
@@ -979,59 +979,59 @@
 
 	<string
 		id="item_juice_apple_diz"
-		value="Apple juice clarified and reconstituted, refreshing and sweet at the same time." />
+		value="Apple juice clarified and reconstituted, refreshing and sweet at the same time.||@ff904040Used if hydration is 25 or lower.||@ffff5a00Energy +5|@ff0042ffHydration +35|@ff404040Restores hydration levels" />
 
 	<string
 		id="item_juice_orange_diz"
-		value="Orange juice clarified and reconstituted, refreshing and sweet at the same time." />
+		value="Orange juice clarified and reconstituted, refreshing and sweet at the same time.||@ff904040Used if hydration is 25 or lower.||@ffff5a00Energy +5|@ff0042ffHydration +35|@ff404040Restores hydration levels" />
 
 	<string
 		id="item_kirieshki_diz"
-		value="Bread croutons made from traditional Borodinsky brewed bread." />
+		value="Bread croutons made from traditional Borodinsky brewed bread.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +15|@ff0042ffHydration @ffbb0c07-10|@ff404040Hydration consumption rate of @ffbb0c07+0.25 @ff404040over a period of @FF1D1D1D30 @ff404040seconds" />
 
 	<string
 		id="item_kvas_diz"
-		value="One of the traditional Slavic drinks, it is not only tasty, but also healthy." />
+		value="One of the traditional Slavic drinks, it is not only tasty, but also healthy.||@ff904040Used if hydration is 25 or lower.||@ffff5a00Energy +10|@ff0042ffHydration +60|@ff404040Restores hydration levels" />
 
 	<string
 		id="item_marrow_diz"
-		value="A can of squash caviar, a little vegetable treasure that pairs well with almost any meal and contains an impressive array of vitamins and minerals." />
+		value="A can of squash caviar, a little vegetable treasure that pairs well with almost any meal and contains an impressive array of vitamins and minerals.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +40" />
 
 	<string
 		id="item_meat_diz"
-		value="Vacuum packed with slices of dried beef." />
+		value="Vacuum packed with slices of dried beef.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +50|@ff0042ffHydration @ffbb0c07-5" />
 
 	<string
 		id="item_milkcan_diz"
-		value="Sweetened condensed milk has achieved unprecedented popularity in the post-Soviet countries, becoming a staple food." />
+		value="Sweetened condensed milk has achieved unprecedented popularity in the post-Soviet countries, becoming a staple food.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +60|@ff0042ffHydration @ffbb0c07-50" />
 
 	<string
 		id="item_nash_juice_diz"
-		value="A box of pomegranate juice «NASH Sik»." />
+		value="A box of pomegranate juice «NASH Sik».||@ff904040Used if hydration is 25 or lower.||@ffff5a00Energy +5|@ff0042ffHydration +35|@ff404040Restores hydration levels" />
 
 	<string
 		id="item_noodles_diz"
-		value="A packet of instant noodles." />
+		value="A packet of instant noodles.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +25|@ff0042ffHydration @ffbb0c07-5" />
 
 	<string
 		id="item_pashtet_diz"
-		value="A meat product with a spreadable consistency made from heat-treated ingredients. No goose were harmed in the production process. But that's not certain." />
+		value="A meat product with a spreadable consistency made from heat-treated ingredients. No goose were harmed in the production process. But that's not certain.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +35|@ff0042ffHydration +5" />
 
 	<string
 		id="item_peas_diz"
-		value="A can of green peas, rich in vitamins and selenium." />
+		value="A can of green peas, rich in vitamins and selenium.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +35|@ff0042ffHydration +5" />
 	
 	<string
 		id="item_saira_diz"
-		value="Canned smoked saury contains easily digestible protein and polyunsaturated fatty acids, making it an excellent addition to the diet." />
+		value="Canned smoked saury contains easily digestible protein and polyunsaturated fatty acids, making it an excellent addition to the diet.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +40|@ff0042ffHydration @ffbb0c07-3" />
 
 	<string
 		id="item_seld_diz"
-		value="Herring is the lightest of all canned fish, rich in calcium and magnesium." />
+		value="Herring is the lightest of all canned fish, rich in calcium and magnesium.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +40|@ff0042ffHydration @ffbb0c07-3" />
 
 	<string
 		id="item_snickers_diz"
-		value="A nutritious bar for a quick snack. Well-balanced in protein, fiber, and vitamins, but very sweet." />
+		value="A nutritious bar for a quick snack. Well-balanced in protein, fiber, and vitamins, but very sweet.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +30|@ff0042ffHydration @ffbb0c07-15" />
 
 	<string
 		id="item_teabox_diz"
@@ -1039,31 +1039,31 @@
 
 	<string
 		id="item_tushonka_diz"
-		value="Canned stewed beef, commonly known as tushenka, can be stored for years, allowing it to rival condensed milk in its importance in feeding the military and tourists." />
+		value="Canned stewed beef, commonly known as tushenka, can be stored for years, allowing it to rival condensed milk in its importance in feeding the military and tourists.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +60|@ff0042ffHydration @ffbb0c07-5" />
 
 	<string
 		id="item_tushonka_small_diz"
-		value="Canned stewed beef, commonly known as tushenka, can be stored for years, allowing it to rival condensed milk in its importance in feeding the military and tourists." />
+		value="Canned stewed beef, commonly known as tushenka, can be stored for years, allowing it to rival condensed milk in its importance in feeding the military and tourists.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +40|@ff0042ffHydration @ffbb0c07-5" />
 
 	<string
 		id="item_usec_rations_diz"
-		value="MRE (Meal, Ready to Eat) - Dry ration developed for the US Army. Contains a lot of different products to satisfy hunger in the field." />
+		value="MRE (Meal, Ready to Eat) - Dry ration developed for the US Army. Contains a lot of different products to satisfy hunger in the field.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +70|@ff404040Energy consumption rate of @ff23961b-1 @ff404040over a period of @FF1D1D1D120 @ff404040seconds" />
 
 	<string
 		id="item_water_bottle_diz"
-		value="A slightly dirty 0.6L bottle of water." />
+		value="A slightly dirty 0.6L bottle of water.||@ff904040Used if hydration is 25 or lower.||@ff0042ffHydration +60|@ff404040Restores hydration levels" />
 
 	<string
 		id="item_water_metal_bottle_diz"
-		value="A metal bottle of purified and vitaminized water." />
+		value="A metal bottle of purified and vitaminized water.||@ff904040Used if hydration is 25 or lower.||@ffff5a00Energy +10|@ff0042ffHydration +100|@ff404040Restores hydration levels" />
 
 	<string
 		id="item_whiskey_diz"
-		value="The most popular whiskey among PMCs. It seems to be alcoholic, and alcohol is bad for you. Especially for a warrior like you." />
+		value="The most popular whiskey among PMCs. It seems to be alcoholic, and alcohol is bad for you. Especially for a warrior like you.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +10|@ff0042ffHydration @ffbb0c07-35|Intoxication +40|@ff404040Construction @ff23961b+500 @ff404040over a period of @FF1D1D1D60 @ff404040seconds" />
 
 	<string
 		id="item_keqpotato_diz"
-		value="These chips, produced since the days of the USSR, are famous for a taste familiar to us since childhood." />
+		value="These chips, produced since the days of the USSR, are famous for a taste familiar to us since childhood.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +25|@ff0042ffHydration @ffbb0c07-10|@ff404040Hydration consumption rate of @ffbb0c07+0.2 @ff404040over a period of @FF1D1D1D30 @ff404040seconds" />
 
 
 	<string
@@ -1263,7 +1263,7 @@
 
 	<string
 		id="item_ananaga_diz"
-		value="Ananaga according to the secret recipe of Petro from Troitsk." />
+		value="Ananaga according to the secret recipe of Petro from Troitsk.||@ff904040Used if energy is 25 or lower.||@ffff5a00Energy +15|@ff0042ffHydration @ffbb0c07-20|Intoxication +50|@ff404040Construction @ff23961b+1000 @ff404040over a period of @FF1D1D1D120 @ff404040seconds" />
 
 	<string
 		id="item_emre_kara_diz"
@@ -1303,7 +1303,7 @@
 
 	<string
 		id="item_vodka_diz"
-		value="It is not recommended to use it in principle, alcohol is harmful and all that, but sometimes it is necessary after a fight." />
+		value="It is not recommended to use it in principle, alcohol is harmful and all that, but sometimes it is necessary after a fight.||@ff904040Used if hydration is 25 or lower.||@ffff5a00Energy @ffbb0c07-10|@ff0042ffHydration @ffbb0c07-50|Intoxication +60|@ff404040Construction @ff23961b+500 @ff404040over a period of @FF1D1D1D30 @ff404040seconds" />
 
 	<string
 		id="item_waterfilter_diz"
@@ -1363,7 +1363,7 @@
 
 	<string
 		id="item_water_canister_diz"
-		value="Canister with purified water." />
+		value="Canister with purified water.||@ff904040Used if hydration is 25 or lower.||@ffff5a00Energy +20|@ff0042ffHydration +100|@ff404040Hydration consumption rate of @ff23961b-1.5 @ff404040over a period of @FF1D1D1D240 @ff404040seconds|Restoration of the construction on @ff23961b0.1667%/c @ff404040over a period of @FF1D1D1D60 @ff404040seconds" />
 
 	<string
 		id="item_chizuru_diz"

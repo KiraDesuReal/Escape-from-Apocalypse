@@ -262,11 +262,11 @@
 
 	<string
 		id="fm_use_scrap_metal"
-		value="Использован: Крепкий металл||@ff00ff4eПрочность +%1d (%2d)|@ffffba00Броня +%3d (%4d)" />
+		value="Использован: Крепкий металл||@ff00ff4eКонструкция +%1d (%2d)|@ffffba00Броня +%3d (%4d)" />
 
 	<string
 		id="fm_use_machinery"
-		value="Использовано: Улучшенное оборудование||@ff00ff4eПрочность +%1d (%2d)|@ffffba00Броня +%3d (%4d)" />
+		value="Использовано: Улучшенное оборудование||@ff00ff4eКонструкция +%1d (%2d)|@ffffba00Броня +%3d (%4d)" />
 
 	<string
 		id="fm_use_oil"
@@ -274,7 +274,7 @@
 
 	<string
 		id="fm_use_electronics"
-		value="Использована: Высокотехнологичная электроника||@ff00ff4eПрочность +%1d (%2d)|@ffffba00Броня +%3d (%4d)" />
+		value="Использована: Высокотехнологичная электроника||@ff00ff4eКонструкция +%1d (%2d)|@ffffba00Броня +%3d (%4d)" />
 
 	<string
 		id="fm_use_fuel_full"
@@ -695,4 +695,45 @@
 	<string
 		id="fm_press_horn_to_open_teleport"
 		value="Нажмите гудок, чтобы активировать телепорт." />
+
+	<string
+		id="fm_player_energy1"
+		value="Вы проголодались! Найдите чем можно подкрепиться.|@ffffba00Энергия: %1d" />
+
+	<string
+		id="fm_player_energy2"
+		value="Вас мучает голод! Скорее найдите чем можно подкрепиться.|@ffbb0c07Энергия: %1d" />
+
+	<string
+		id="fm_player_energy3"
+		value="Вас мучает сильный голод! Скорее найдите чем можно подкрепиться.|@ffbb0c07Энергия: %1d" />
+
+	<string
+		id="fm_player_water1"
+		value="Вам хочется пить! Найдите чем можно утолить жажду.|@ff0042ffГидратация: %1d" />
+
+	<string
+		id="fm_player_water2"
+		value="У вас начинается обезвоживание! Найдите чем можно утолить жажду.|@ffbb0c07Гидратация: %1d" />
+
+	<string
+		id="fm_player_water3"
+		value="У вас обезвоживание! Найдите чем можно утолить жажду.|@ffbb0c07Гидратация: %1d" />
+
+	<string
+		id="fm_use_food1"
+		value="Использован предмет: %1p||@ffffba00Энергия %2p @ffffba00(%3p@ffffba00)|@ff0042ffГидратация %4p @ff0042ff(%5p@ff0042ff)" />
+
+	<string
+		id="fm_use_food2"
+		value="Использован предмет: %1p||@ffffba00Энергия %2p @ffffba00(%3p@ffffba00)" />
+
+	<string
+		id="fm_use_food3"
+		value="Использован предмет: %1p||@ff0042ffГидратация %2p @ff0042ff(%3p@ff0042ff)" />
+
+	<string
+		id="fm_use_alco"
+		value="Использован предмет: %1p||@ffffba00Энергия %2p @ffffba00(%3p@ffffba00)|@ff0042ffГидратация %4p @ff0042ff(%5p@ff0042ff)|@ffbb0c07Интоксикация +%6d (%7d)" />
+
 </resource>

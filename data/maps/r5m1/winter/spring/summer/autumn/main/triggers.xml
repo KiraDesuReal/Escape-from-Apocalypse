@@ -94,6 +94,23 @@
 			SetVar("PlayerBrdm2_Hp", 0)
 			SetVar("PlayerBrdm2_Cannon01ReloadNew", 0)
 			SetVar("PlayerBrdm2_ShotsForBarrier", 0)
+
+			SetVar("ItemActive_item_kirieshki", 0)
+			SetVar("ItemActive_item_ebelya", 0)
+			SetVar("ItemActive_item_usec_rations", 0)
+			SetVar("ItemActive_item_bear_rations", 0)
+			SetVar("ItemActive_item_keqpotato", 0)
+			SetVar("ItemActive_item_apocola", 0)
+			SetVar("ItemActive_item_energycan", 0)
+			SetVar("PlayerVehicleTrotleProcent_item_energycan", 0)
+			SetVar("PlayerVehicleSpeedProcent_item_energycan", 0)
+			SetVar("ItemActive_item_water_canister", 0)
+			SetVar("ItemActive_item_whiskey", 0)
+			SetVar("ItemActive_item_vodka", 0)
+			SetVar("ItemActive_item_ananaga", 0)
+
+			SetVar("IntoxicEffect_ReversMove", 0)
+			SetVar("IntoxicEffect_ReversRot", 0)
 			trigger:Deactivate()
 		</script>
 	</trigger>
@@ -149,6 +166,9 @@
 			SetVar("PlayerBrdm2_ElementSelect", "0")
 	
 			SetVar("OpenTeleport", 0)
+
+			if GetVar("PlayerEnergy").AsInt == -1 then SetVar("PlayerEnergy", 100) end
+			if GetVar("PlayerWater").AsInt == -1 then SetVar("PlayerWater", 100) end
 
 		    trigger:Deactivate()
 		</script>
@@ -311,6 +331,9 @@
 
 			if OPEN_TELEPORT_R5M1_GLOBAL then SetVar("OpenTeleport", OPEN_TELEPORT_R5M1_GLOBAL) end
 
+			if PLAYER_ENERGY_GLOBAL then SetVar("PlayerEnergy", PLAYER_ENERGY_GLOBAL) end
+			if PLAYER_WATER_GLOBAL then SetVar("PlayerWater", PLAYER_WATER_GLOBAL) end
+
 			TActivate("GlobalVar")
 			TActivate("CreateBreakebleObj")
 			TActivate("CreateGateBunker014")
@@ -322,6 +345,14 @@
 
 			TActivate("ItemsUse")
 
+			SetVar("PlayerEnergyTime", 5)
+			SetVar("PlayerWaterTime", 5)
+			SetVar("PlayerIntoxic", 0)
+			SetVar("PlayerIntoxicLvl", 0)
+
+			AddTimeoutToTrigger("AddEnergyToPlayer", GetVar("PlayerEnergyTime").AsInt)
+			AddTimeoutToTrigger("AddWaterToPlayer", GetVar("PlayerWaterTime").AsInt)
+	
 			TActivate("CreateBarrelBox")
 			TActivate("CreateBoxForDeadScav")
 			TActivate("CreateGunLootBox")
@@ -440,7 +471,7 @@
 	<trigger Name="CreateBreakebleObj" active="0">
 		<event timeout="0" eventid="GE_TIME_PERIOD" />
 		<script>
-			for i = 1, 518 do
+			for i = 1, 519 do
 				local obj = getObj("breakebleObj"..i)
 				if obj then obj:Remove() end
 			end 
@@ -962,6 +993,7 @@
 			CreateNewBreakableObject("Breakable_chainlink_fence_1", "breakebleObj516", 1001, CVector(4624.523, -0.141, 1782.497), Quaternion(-0.0409, -0.7565, 0.0197, 0.6524), 0, 1.000)
 			CreateNewBreakableObject("Breakable_chainlink_fence_1", "breakebleObj517", 1001, CVector(4618.684, -0.127, 1763.021), Quaternion(-0.0417, -0.2916, -0.0038, 0.9556), 0, 1.000)
 			CreateNewBreakableObject("Breakable_chainlink_fence_1", "breakebleObj518", 1001, CVector(4608.064, -0.127, 1758.139), Quaternion(-0.0005, -0.1110, -0.0001, 0.9938), 0, 1.000)
+			CreateNewBreakableObject("Breakable_chainlink_fence_1", "breakebleObj519", 1001, CVector(6222.221, -0.092, 484.661), Quaternion(0.0010, 0.7056, 0.0010, 0.7086), 0, 0.900)
 			trigger:Deactivate()
 		</script>
 	</trigger>
@@ -1357,8 +1389,8 @@
 		<event eventid="GE_OBJECT_ENTERS_LOCATION" ObjName="DisableKeyBind_O_11_loc" />
 		<script>
 			KEY_O_GLOBAL = GetKeyBind("IM_CAR_GET_OUT_OF_DIFFICULT_PLACE")
-			IMPULSES = GET_GLOBAL_OBJECT "IMPULSES"
 			if KEY_O_GLOBAL then
+				IMPULSES = GET_GLOBAL_OBJECT "IMPULSES"
          		IMPULSES:UnbindKey1("GS_GAME", KEY_O_GLOBAL, "IM_CAR_GET_OUT_OF_DIFFICULT_PLACE")
 			end
 		</script>
@@ -1377,8 +1409,10 @@
 		<event eventid="GE_OBJECT_LEAVES_LOCATION" ObjName="DisableKeyBind_O_10_loc" />
 		<event eventid="GE_OBJECT_LEAVES_LOCATION" ObjName="DisableKeyBind_O_11_loc" />
 		<script>
-			IMPULSES = GET_GLOBAL_OBJECT "IMPULSES"
-            IMPULSES:BindKey1("GS_GAME", KEY_O_GLOBAL, "IM_CAR_GET_OUT_OF_DIFFICULT_PLACE")
+			if KEY_O_GLOBAL then
+				IMPULSES = GET_GLOBAL_OBJECT "IMPULSES"
+				IMPULSES:BindKey1("GS_GAME", KEY_O_GLOBAL, "IM_CAR_GET_OUT_OF_DIFFICULT_PLACE")
+			end
 		</script>
 	</trigger>
 
@@ -1869,7 +1903,7 @@
 				user = GenerateRandomScavName()
 				Msg = MSG_RAID..count.."|"..MSG_DAY..TextTime.."|"..user.."|"..MSG_MAP_R5M1
 			else
-				user = GetProfileName()
+				if GetProfileName() ~= nil then user = GetProfileName() end
 				Msg = MSG_RAID..count.."|"..MSG_DAY..TextTime.."|"..MSG_PMC..pb.." "..user.."|"..MSG_MAP_R5M1
 			end
 
@@ -4409,9 +4443,518 @@
 			if pl then 
 				ItemUse() 
 				UseItemsForQuest()
+				if 0 >= GetVar("PlayerEnergy").AsFloat or 0 >= GetVar("PlayerWater").AsFloat then
+					if getObj("IfEnergyAndWater0"):IsActivated() == 0 then TActivate("IfEnergyAndWater0") end
+				elseif GetVar("PlayerEnergy").AsFloat > 0 and GetVar("PlayerWater").AsFloat > 0 then
+					if getObj("IfEnergyAndWater0"):IsActivated() == 1 then TDeactivate("IfEnergyAndWater0") end
+				end
 			else 
 				trigger:Deactivate() 
 			end
+		</script>
+	</trigger>
+
+<!-- Расход энергии и гидрации -->
+	<trigger Name="AddEnergyToPlayer" active="0">
+		<script>
+			if GetVar("PlayerEnergy").AsFloat > 0 then
+				AddEnergyAndWaterToPlayer("energy", "-", 1)
+				if GetVar("PlayerEnergy").AsInt == 25 or GetVar("PlayerEnergy").AsInt == 15 then
+					AddFadingMsgByStrIdFormatted("fm_player_energy1", GetVar("PlayerEnergy").AsInt)
+					SoundFadingMsg()
+				elseif GetVar("PlayerEnergy").AsInt == 5 then
+					AddFadingMsgByStrIdFormatted("fm_player_energy2", GetVar("PlayerEnergy").AsInt)
+					SoundFadingMsg()
+				elseif GetVar("PlayerEnergy").AsInt == 0 then
+					AddFadingMsgByStrIdFormatted("fm_player_energy3", GetVar("PlayerEnergy").AsInt)
+					SoundFadingMsg()
+				end
+			end
+		</script>
+	</trigger>
+
+	<trigger Name="MsgPlayerEnergyIfUseItem" active="0">
+		<event 	timeout="0" eventid="GE_TIME_PERIOD" />
+		<script>
+			if 25 >= GetVar("PlayerEnergy").AsInt and GetVar("PlayerEnergy").AsInt > 5 then
+				AddFadingMsgByStrIdFormatted("fm_player_energy1", GetVar("PlayerEnergy").AsInt)
+				SoundFadingMsg()
+			elseif 5 >= GetVar("PlayerEnergy").AsInt and GetVar("PlayerEnergy").AsInt ~= 0 then
+				AddFadingMsgByStrIdFormatted("fm_player_energy1", GetVar("PlayerEnergy").AsInt)
+				SoundFadingMsg()
+			elseif GetVar("PlayerEnergy").AsInt == 0 then
+				AddFadingMsgByStrIdFormatted("fm_player_energy1", GetVar("PlayerEnergy").AsInt)
+				SoundFadingMsg()
+			end
+			trigger:Deactivate() 
+		</script>
+	</trigger>
+
+	<trigger Name="AddWaterToPlayer" active="0">
+		<script>
+			if GetVar("PlayerWater").AsFloat > 0 then
+				AddEnergyAndWaterToPlayer("water", "-", 1)
+				if GetVar("PlayerWater").AsInt == 25 or GetVar("PlayerWater").AsInt == 15 then
+					AddFadingMsgByStrIdFormatted("fm_player_water1", GetVar("PlayerWater").AsInt)
+					SoundFadingMsg()
+				elseif GetVar("PlayerWater").AsInt == 5 then
+					AddFadingMsgByStrIdFormatted("fm_player_water2", GetVar("PlayerWater").AsInt)
+					SoundFadingMsg()
+				elseif GetVar("PlayerWater").AsInt == 0 then
+					AddFadingMsgByStrIdFormatted("fm_player_water3", GetVar("PlayerWater").AsInt)
+					SoundFadingMsg()
+				end
+			end
+		</script>
+	</trigger>
+
+	<trigger Name="MsgPlayerWaterIfUseItem" active="0">
+		<event 	timeout="0" eventid="GE_TIME_PERIOD" />
+		<script>
+			if 25 >= GetVar("PlayerWater").AsInt and GetVar("PlayerWater").AsInt > 5 then
+				AddFadingMsgByStrIdFormatted("fm_player_water1", GetVar("PlayerWater").AsInt)
+				SoundFadingMsg()
+			elseif 5 >= GetVar("PlayerWater").AsInt and GetVar("PlayerWater").AsInt ~= 0 then
+				AddFadingMsgByStrIdFormatted("fm_player_water2", GetVar("PlayerWater").AsInt)
+				SoundFadingMsg()
+			elseif GetVar("PlayerWater").AsInt == 0 then
+				AddFadingMsgByStrIdFormatted("fm_player_water3", GetVar("PlayerWater").AsInt)
+				SoundFadingMsg()
+			end
+			trigger:Deactivate() 
+		</script>
+	</trigger>
+
+	<trigger Name="IfEnergyAndWater0" active="0">
+		<event eventid="GE_OBJECT_IN_LOCATION" ObjName="Timer_loc" />
+		<script>
+			local pl = GetPlayerVehicle()
+			if pl then
+				local procent = pl:GetMaxHealth() / 100 * 0.1667
+				if 0 >= GetVar("PlayerEnergy").AsFloat then pl:AddModifier("hp", "- "..procent) con(GetPlayerHealth()) end
+				if 0 >= GetVar("PlayerWater").AsFloat then pl:AddModifier("hp", "- "..procent) con(GetPlayerHealth()) end
+			end
+		</script>
+	</trigger>
+
+	<trigger Name="PlayerIntoxicationCount" active="0">
+		<event eventid="GE_OBJECT_IN_LOCATION" ObjName="Timer_loc" />
+		<script>
+			trigger:IncCount()
+			local count = trigger:GetCount()
+			if count >= 3 then
+				SetVar("PlayerIntoxic", GetVar("PlayerIntoxic").AsInt - 1)
+				con("INTOXICATION: "..GetVar("PlayerIntoxic").AsInt)
+				TActivate("IntoxicationEffects")
+				trigger:Deactivate()
+				if GetVar("PlayerIntoxic").AsInt > 0 then TActivate("PlayerIntoxicationCount") end
+			end
+		</script>
+	</trigger>
+
+	<trigger Name="IntoxicationEffects" active="0">
+		<event 	timeout="0" eventid="GE_TIME_PERIOD" />
+		<script>
+			if GetVar("PlayerIntoxic").AsInt > 150 then
+				RuleConsole("g_postEffect wPlayerIntoxic4")
+				if random(2) == 1 and GetVar("IntoxicEffect_ReversMove").AsInt ~= 1 then
+					TActivate("IntoxicationEffects_ReversMove") 
+				end
+
+				if random(2) == 1 and GetVar("IntoxicEffect_ReversRot").AsInt ~= 1 then
+					TActivate("IntoxicationEffects_ReversRotation") 
+				end
+
+				if random(2) == 1 and GetVar("IntoxicEffect_ReversMove").AsInt == 1 then
+					TActivate("IntoxicationEffects_RestoreMove") 
+				end
+
+				if random(2) == 1 and GetVar("IntoxicEffect_ReversRot").AsInt == 1 then
+					TActivate("IntoxicationEffects_RestoreRotation") 
+				end
+			elseif GetVar("PlayerIntoxic").AsInt > 100 then
+				RuleConsole("g_postEffect wPlayerIntoxic3")
+				if random(4) == 1 and GetVar("IntoxicEffect_ReversMove").AsInt ~= 1 then
+					TActivate("IntoxicationEffects_ReversMove") 
+				end
+
+				if random(4) == 1 and GetVar("IntoxicEffect_ReversRot").AsInt ~= 1 then
+					TActivate("IntoxicationEffects_ReversRotation") 
+				end
+
+				if random(4) == 1 and GetVar("IntoxicEffect_ReversMove").AsInt == 1 then
+					TActivate("IntoxicationEffects_RestoreMove") 
+				end
+
+				if random(4) == 1 and GetVar("IntoxicEffect_ReversRot").AsInt == 1 then
+					TActivate("IntoxicationEffects_RestoreRotation") 
+				end
+			elseif GetVar("PlayerIntoxic").AsInt > 50 then
+				RuleConsole("g_postEffect wPlayerIntoxic2")
+				if random(2) == 1 then
+					if random(5) == 1 and GetVar("IntoxicEffect_ReversMove").AsInt ~= 1 then
+						TActivate("IntoxicationEffects_ReversMove") 
+					end
+
+					if random(2) == 1 and GetVar("IntoxicEffect_ReversMove").AsInt == 1 then
+						TActivate("IntoxicationEffects_RestoreMove") 
+					end
+				else
+					if random(5) == 1 and GetVar("IntoxicEffect_ReversRot").AsInt ~= 1 then
+						TActivate("IntoxicationEffects_ReversRotation") 
+					end
+			
+					if random(2) == 1 and GetVar("IntoxicEffect_ReversRot").AsInt == 1 then
+						TActivate("IntoxicationEffects_RestoreRotation") 
+					end
+				end
+			elseif GetVar("PlayerIntoxic").AsInt > 0 then
+				RuleConsole("g_postEffect wPlayerIntoxic1")
+			elseif GetVar("PlayerIntoxic").AsInt == 0 then
+				RuleConsole("g_postEffect cinematicEnd")
+				if GetVar("IntoxicEffect_ReversMove").AsInt == 1 then TActivate("IntoxicationEffects_RestoreMove") end
+				if GetVar("IntoxicEffect_ReversRot").AsInt == 1 then TActivate("IntoxicationEffects_RestoreRotation") end
+			end
+			trigger:Deactivate() 
+		</script>
+	</trigger>
+
+	<trigger Name="IntoxicationEffects_ReversMove" active="0">
+		<event 	timeout="0.1" eventid="GE_TIME_PERIOD" />
+		<script>
+			local bindW = GetKeyBind("IM_CAR_ACC")
+			local bindS = GetKeyBind("IM_CAR_BREAK")
+			if bindW and bindS then
+				IMPULSES = GET_GLOBAL_OBJECT "IMPULSES"
+				IMPULSES:BindKey1("GS_GAME", bindS, "IM_CAR_ACC")
+				IMPULSES:BindKey1("GS_GAME", bindW, "IM_CAR_BREAK")
+				SetVar("IntoxicEffect_ReversMove", 1)
+			end
+			trigger:Deactivate() 
+		</script>
+	</trigger>
+
+	<trigger Name="IntoxicationEffects_RestoreMove" active="0">
+		<event 	timeout="0" eventid="GE_TIME_PERIOD" />
+		<script>
+			local bindW = GetKeyBind("IM_CAR_ACC")
+			local bindS = GetKeyBind("IM_CAR_BREAK")
+			if bindW and bindS then
+				IMPULSES = GET_GLOBAL_OBJECT "IMPULSES"
+				IMPULSES:BindKey1("GS_GAME", bindW, "IM_CAR_ACC")
+				IMPULSES:BindKey1("GS_GAME", bindS, "IM_CAR_BREAK")
+				SetVar("IntoxicEffect_ReversMove", 0)
+			end
+			trigger:Deactivate() 
+		</script>
+	</trigger>
+
+	<trigger Name="IntoxicationEffects_ReversRotation" active="0">
+		<event 	timeout="0.1" eventid="GE_TIME_PERIOD" />
+		<script>
+			local bindA = GetKeyBind("IM_CAR_LEFT")
+			local bindD = GetKeyBind("IM_CAR_RIGHT")
+			if bindA and bindD then
+				IMPULSES = GET_GLOBAL_OBJECT "IMPULSES"
+				IMPULSES:BindKey1("GS_GAME", bindD, "IM_CAR_LEFT")
+				IMPULSES:BindKey1("GS_GAME", bindA, "IM_CAR_RIGHT")
+				SetVar("IntoxicEffect_ReversRot", 1)
+			end
+			trigger:Deactivate() 
+		</script>
+	</trigger>
+
+	<trigger Name="IntoxicationEffects_RestoreRotation" active="0">
+		<event 	timeout="0" eventid="GE_TIME_PERIOD" />
+		<script>
+			local bindA = GetKeyBind("IM_CAR_LEFT")
+			local bindD = GetKeyBind("IM_CAR_RIGHT")
+			if bindA and bindD then
+				IMPULSES = GET_GLOBAL_OBJECT "IMPULSES"
+				IMPULSES:BindKey1("GS_GAME", bindA, "IM_CAR_LEFT")
+				IMPULSES:BindKey1("GS_GAME", bindD, "IM_CAR_RIGHT")
+				SetVar("IntoxicEffect_ReversRot", 0)
+			end
+			trigger:Deactivate() 
+		</script>
+	</trigger>
+
+<!-- Длительность эффектов при использовании предметов -->
+	<trigger Name="RestoreEffectFrom_item_usec_rations" active="0">
+		<event eventid="GE_OBJECT_IN_LOCATION" ObjName="Timer_loc" />
+		<script>
+			trigger:IncCount()
+			local count = trigger:GetCount()
+			if count >= 120 then
+				SetVar("PlayerEnergyTime", GetVar("PlayerEnergyTime").AsInt - (1 * GetVar("ItemActive_item_usec_rations").AsInt))
+				AddTimeoutToTrigger("AddEnergyToPlayer", GetVar("PlayerEnergyTime").AsInt)
+				SetVar("ItemActive_item_usec_rations", 0)
+				trigger:Deactivate() 
+			end
+		</script>
+	</trigger>
+
+	<trigger Name="RestoreEffectFrom_item_bear_rations" active="0">
+		<event eventid="GE_OBJECT_IN_LOCATION" ObjName="Timer_loc" />
+		<script>
+			trigger:IncCount()
+			local count = trigger:GetCount()
+			if count >= 120 then
+				SetVar("PlayerEnergyTime", GetVar("PlayerEnergyTime").AsInt - (1 * GetVar("ItemActive_item_bear_rations").AsInt))
+				AddTimeoutToTrigger("AddEnergyToPlayer", GetVar("PlayerEnergyTime").AsInt)
+				SetVar("ItemActive_item_bear_rations", 0)
+				trigger:Deactivate() 
+			end
+		</script>
+	</trigger>
+
+	<trigger Name="RestoreEffectFrom_item_apocola" active="0">
+		<event eventid="GE_OBJECT_IN_LOCATION" ObjName="Timer_loc" />
+		<script>
+			trigger:IncCount()
+			local count = trigger:GetCount()
+			if count >= 30 then
+				SetVar("PlayerEnergyTime", GetVar("PlayerEnergyTime").AsFloat - (0.25 * GetVar("ItemActive_item_apocola").AsInt))
+				AddTimeoutToTrigger("AddEnergyToPlayer", GetVar("PlayerEnergyTime").AsFloat)
+				SetVar("ItemActive_item_apocola", 0)
+				trigger:Deactivate() 
+			end
+		</script>
+	</trigger>
+
+	<trigger Name="RestoreEffectFrom_item_energycan" active="0">
+		<event eventid="GE_OBJECT_IN_LOCATION" ObjName="Timer_loc" />
+		<script>
+			trigger:IncCount()
+			local count = trigger:GetCount()
+			if count >= 60 then
+				if GetVar("ItemActive_item_energycan").AsInt > 0 then
+					SetVar("PlayerEnergyTime", GetVar("PlayerEnergyTime").AsInt - (1 * GetVar("ItemActive_item_energycan").AsInt))
+					AddTimeoutToTrigger("AddEnergyToPlayer", GetVar("PlayerEnergyTime").AsInt)
+				end
+				SetVar("ItemActive_item_energycan", 0)
+				TActivate("RestoreEffectFrom_item_energycan1") 
+				trigger:Deactivate() 
+			end
+		</script>
+	</trigger>
+
+	<trigger Name="RestoreEffectFrom_item_energycan1" active="0">
+		<event 	timeout="0" eventid="GE_TIME_PERIOD" />
+		<script>
+			local pl = GetPlayerVehicle()
+			if pl then
+				local cab = pl:GetCabin()
+				if cab then
+					cab:SetPropertyById(22, cab:GetPropertyById(22).AsFloat - GetVar("PlayerVehicleTrotleProcent_item_energycan").AsFloat)
+					cab:SetPropertyById(23, cab:GetPropertyById(23).AsFloat - GetVar("PlayerVehicleSpeedProcent_item_energycan").AsFloat)
+					SetVar("PlayerVehicleTrotleProcent_item_energycan", 0)
+					SetVar("PlayerVehicleSpeedProcent_item_energycan", 0)
+				end
+			end
+			trigger:Deactivate() 
+		</script>
+	</trigger>
+
+	<trigger Name="RestoreEffectFrom_item_kirieshki" active="0">
+		<event eventid="GE_OBJECT_IN_LOCATION" ObjName="Timer_loc" />
+		<script>
+			trigger:IncCount()
+			local count = trigger:GetCount()
+			if count >= 30 then
+				SetVar("PlayerWaterTime", GetVar("PlayerWaterTime").AsFloat + (0.25 * GetVar("ItemActive_item_kirieshki").AsInt))
+				AddTimeoutToTrigger("AddWaterToPlayer", GetVar("PlayerWaterTime").AsFloat)
+				SetVar("ItemActive_item_kirieshki", 0)
+				trigger:Deactivate() 
+			end
+		</script>
+	</trigger>
+
+	<trigger Name="RestoreEffectFrom_item_ebelya" active="0">
+		<event eventid="GE_OBJECT_IN_LOCATION" ObjName="Timer_loc" />
+		<script>
+			trigger:IncCount()
+			local count = trigger:GetCount()
+			if count >= 30 then
+				SetVar("PlayerWaterTime", GetVar("PlayerWaterTime").AsFloat + (0.25 * GetVar("ItemActive_item_ebelya").AsInt))
+				AddTimeoutToTrigger("AddWaterToPlayer", GetVar("PlayerWaterTime").AsFloat)
+				SetVar("ItemActive_item_ebelya", 0)
+				trigger:Deactivate() 
+			end
+		</script>
+	</trigger>
+
+	<trigger Name="RestoreEffectFrom_item_keqpotato" active="0">
+		<event eventid="GE_OBJECT_IN_LOCATION" ObjName="Timer_loc" />
+		<script>
+			trigger:IncCount()
+			local count = trigger:GetCount()
+			if count >= 30 then
+				SetVar("PlayerWaterTime", GetVar("PlayerWaterTime").AsFloat + (0.2 * GetVar("ItemActive_item_keqpotato").AsInt))
+				AddTimeoutToTrigger("AddWaterToPlayer", GetVar("PlayerWaterTime").AsFloat)
+				SetVar("ItemActive_item_keqpotato", 0)
+				trigger:Deactivate() 
+			end
+		</script>
+	</trigger>
+
+	<trigger Name="RestoreEffectFrom_item_water_canister" active="0">
+		<event eventid="GE_OBJECT_IN_LOCATION" ObjName="Timer_loc" />
+		<script>
+			trigger:IncCount()
+			local count = trigger:GetCount()
+			if count >= 240 then
+				SetVar("PlayerWaterTime", GetVar("PlayerWaterTime").AsFloat - (1.5 * GetVar("ItemActive_item_water_canister").AsInt))
+				AddTimeoutToTrigger("AddWaterToPlayer", GetVar("PlayerWaterTime").AsFloat)
+				SetVar("ItemActive_item_water_canister", 0)
+				TDeactivate("RegenerateHpFrom_item_water_canister")
+				trigger:Deactivate() 
+			end
+		</script>
+	</trigger>
+
+	<trigger Name="RegenerateHpFrom_item_water_canister" active="0">
+		<event eventid="GE_OBJECT_IN_LOCATION" ObjName="Timer_loc" />
+		<script>
+			trigger:IncCount()
+			local count = trigger:GetCount()
+
+			local pl = GetPlayerVehicle()
+			if pl then
+				local procent = pl:GetMaxHealth() / 100 * 0.1667
+				pl:AddModifier("hp", "+ "..procent)
+			end
+
+			if count >= 60 then
+				trigger:Deactivate() 
+			end
+		</script>
+	</trigger>
+
+	<trigger Name="RestoreEffectFrom_item_whiskey" active="0">
+		<event eventid="GE_OBJECT_IN_LOCATION" ObjName="Timer_loc" />
+		<script>
+			trigger:IncCount()
+			local count = trigger:GetCount()
+			if count >= 60 then
+				SetVar("ItemActive_item_whiskey", 0)
+				TActivate("RestoreEffectFrom_item_whiskey1")
+				trigger:Deactivate() 
+			end
+		</script>
+	</trigger>
+	
+	<trigger Name="RestoreEffectFrom_item_whiskey1" active="0">
+		<event 	timeout="0" eventid="GE_TIME_PERIOD" />
+		<script>
+			local pl = GetPlayerVehicle()
+			if pl then pl:AddModifier("maxhp", "- 500") end
+			trigger:Deactivate() 
+		</script>
+	</trigger>
+
+	<trigger Name="RestoreEffectFrom_item_vodka" active="0">
+		<event eventid="GE_OBJECT_IN_LOCATION" ObjName="Timer_loc" />
+		<script>
+			trigger:IncCount()
+			local count = trigger:GetCount()
+			if count >= 30 then
+				SetVar("ItemActive_item_vodka", 0)
+				TActivate("RestoreEffectFrom_item_vodka1")
+				trigger:Deactivate() 
+			end
+		</script>
+	</trigger>
+	
+	<trigger Name="RestoreEffectFrom_item_vodka1" active="0">
+		<event 	timeout="0" eventid="GE_TIME_PERIOD" />
+		<script>
+			local pl = GetPlayerVehicle()
+			if pl then pl:AddModifier("maxhp", "- 500") end
+			trigger:Deactivate() 
+		</script>
+	</trigger>
+
+	<trigger Name="RestoreEffectFrom_item_ananaga" active="0">
+		<event eventid="GE_OBJECT_IN_LOCATION" ObjName="Timer_loc" />
+		<script>
+			trigger:IncCount()
+			local count = trigger:GetCount()
+			if count >= 120 then
+				SetVar("ItemActive_item_ananaga", 0)
+				TActivate("RestoreEffectFrom_item_ananaga1")
+				trigger:Deactivate() 
+			end
+		</script>
+	</trigger>
+	
+	<trigger Name="RestoreEffectFrom_item_ananaga1" active="0">
+		<event 	timeout="0" eventid="GE_TIME_PERIOD" />
+		<script>
+			local pl = GetPlayerVehicle()
+			if pl then pl:AddModifier("maxhp", "- 1000") end
+			trigger:Deactivate() 
+		</script>
+	</trigger>
+
+	<trigger Name="RestorePlayerWaterTime1" active="0">
+		<event 	timeout="0" eventid="GE_TIME_PERIOD" />
+		<script>
+			TDeactivate("RestoreEffectFrom_item_ebelya")
+			TDeactivate("RestoreEffectFrom_item_kirieshki")
+			TDeactivate("RestoreEffectFrom_item_keqpotato")
+			SetVar("ItemActive_item_ebelya", 0)
+			SetVar("ItemActive_item_kirieshki", 0)
+			SetVar("ItemActive_item_keqpotato", 0)
+			SetVar("PlayerWaterTime", 5)
+			AddTimeoutToTrigger("AddWaterToPlayer", 5)
+			trigger:Deactivate() 
+		</script>
+	</trigger>
+
+	<trigger Name="RemoveAllEffectFromItems" active="0">
+		<event 	timeout="0" eventid="GE_TIME_PERIOD" />
+		<script>
+			if GetVar("PlayerIntoxic").AsInt > 0 then RuleConsole("g_postEffect cinematicEnd") end
+			if GetVar("IntoxicEffect_ReversMove").AsInt == 1 then TActivate("IntoxicationEffects_RestoreMove") end
+			if GetVar("IntoxicEffect_ReversRot").AsInt == 1 then TActivate("IntoxicationEffects_RestoreRotation") end
+			SetVar("PlayerIntoxic", 0)
+			TDeactivate("PlayerIntoxicationCount")
+			
+			TDeactivate("RestoreEffectFrom_item_ananaga")
+			if GetVar("ItemActive_item_ananaga").AsInt > 0 then TActivate("RestoreEffectFrom_item_ananaga1") end
+			SetVar("ItemActive_item_ananaga", 0)
+
+			TDeactivate("RestoreEffectFrom_item_vodka")
+			if GetVar("ItemActive_item_vodka").AsInt > 0 then TActivate("RestoreEffectFrom_item_vodka1") end
+			SetVar("ItemActive_item_vodka", 0)
+
+			TDeactivate("RestoreEffectFrom_item_whiskey")
+			if GetVar("ItemActive_item_whiskey").AsInt > 0 then TActivate("RestoreEffectFrom_item_whiskey1") end
+			SetVar("ItemActive_item_whiskey", 0)
+
+			TDeactivate("RestoreEffectFrom_item_water_canister")
+			TDeactivate("RegenerateHpFrom_item_water_canister")
+			SetVar("ItemActive_item_water_canister", 0)
+
+			TDeactivate("RestoreEffectFrom_item_energycan")
+			if GetVar("ItemActive_item_energycan").AsInt > 0 then TActivate("RestoreEffectFrom_item_energycan1") end
+			SetVar("ItemActive_item_energycan", 0)
+
+			TDeactivate("RestoreEffectFrom_item_apocola")
+			SetVar("ItemActive_item_apocola", 0)
+
+			TDeactivate("RestoreEffectFrom_item_bear_ration")
+			SetVar("ItemActive_item_bear_rations", 0)
+
+			TDeactivate("RestoreEffectFrom_item_usec_ration")
+			SetVar("ItemActive_item_usec_rations", 0)
+
+			SetVar("PlayerEnergyTime", 5)
+			AddTimeoutToTrigger("AddEnergyToPlayer", 5)
+		
+			TActivate("RestorePlayerWaterTime1")
+			trigger:Deactivate() 
 		</script>
 	</trigger>
 
@@ -8917,7 +9460,7 @@
 		</script>
 	</trigger>
 
-	<!-- Назначение путей для ЧВК -->
+<!-- Назначение путей для ЧВК -->
 	<trigger Name="PathForPMCs" active="0">
 		<event 	timeout="1"		eventid="GE_TIME_PERIOD" />
 		<script>

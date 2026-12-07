@@ -920,7 +920,7 @@
 				user = GenerateRandomScavName()
 				Msg = MSG_RAID..count.."|"..MSG_DAY..TextTime.."|"..user.."|"..MSG_MAP_R1M1
 			else
-				user = GetProfileName()
+				if GetProfileName() ~= nil then user = GetProfileName() end
 				Msg = MSG_RAID..count.."|"..MSG_DAY..TextTime.."|"..MSG_PMC..user.."|"..MSG_MAP_R1M1
 			end
 
@@ -6068,8 +6068,8 @@
 		<event eventid="GE_OBJECT_ENTERS_LOCATION" ObjName="DisableKeyBind_O_2_loc" />
 		<script>
 			KEY_O_GLOBAL = GetKeyBind("IM_CAR_GET_OUT_OF_DIFFICULT_PLACE")
-			IMPULSES = GET_GLOBAL_OBJECT "IMPULSES"
 			if KEY_O_GLOBAL then
+				IMPULSES = GET_GLOBAL_OBJECT "IMPULSES"
            		IMPULSES:UnbindKey1("GS_GAME", KEY_O_GLOBAL, "IM_CAR_GET_OUT_OF_DIFFICULT_PLACE")
 			end
 		</script>
@@ -6079,8 +6079,10 @@
 		<event eventid="GE_OBJECT_LEAVES_LOCATION" ObjName="DisableKeyBind_O_1_loc" />
 		<event eventid="GE_OBJECT_LEAVES_LOCATION" ObjName="DisableKeyBind_O_2_loc" />
 		<script>
-			IMPULSES = GET_GLOBAL_OBJECT "IMPULSES"
-            IMPULSES:BindKey1("GS_GAME", KEY_O_GLOBAL, "IM_CAR_GET_OUT_OF_DIFFICULT_PLACE")
+			if KEY_O_GLOBAL then
+				IMPULSES = GET_GLOBAL_OBJECT "IMPULSES"
+				IMPULSES:BindKey1("GS_GAME", KEY_O_GLOBAL, "IM_CAR_GET_OUT_OF_DIFFICULT_PLACE")
+			end
 		</script>
 	</trigger>
 

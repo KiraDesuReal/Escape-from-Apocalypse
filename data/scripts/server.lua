@@ -531,14 +531,22 @@ function CreateTeam(Name, Belong, CreatePos, ListOfVehicle, WalkPos, IsWares, Ro
 						if belong == 1083 then countl = random(5) end 
 						
 						for ware1=1,countl do
-							local category = GetItemsCategory(items[random(getn(items))])
+							local category = "other"
+							local item = GetItemsCategory(category)
+							if category == "other" then
+								for ii = 1, getn(GetItemsCategory("other")) do
+									if strsub(GetItemsCategory("other")[ii], 1, 11) == "item_poster" then 
+										item = DeleteTableObj(item, GetItemsCategory("other")[ii])
+									end	
+								end
+							end
 							local weights = {}
-							for i = 1, getn(category) do
-								local w = GetItemWeight(category[i])
-								if 30 >= w then w = w + random(0, 20) end
+							for i = 1, getn(item) do
+								local w = GetItemWeight(item[i])
+								if 30 >= w then w = w + random(0, 10) end
 								table.insert(weights, w)
 							end
-							vehicle:AddItemsToRepository(weighted_random(category, weights), 1)
+							vehicle:AddItemsToRepository(weighted_random(item, weights), 1)
 						end
 
 						local g = gadget[random(3)]

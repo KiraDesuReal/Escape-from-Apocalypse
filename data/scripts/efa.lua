@@ -3892,7 +3892,7 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "-", water)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_CHOCOLATE_BAR", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 		TActivate("MsgPlayerWaterIfUseItem")
 
 		local color_w = ""
@@ -3906,7 +3906,7 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "-", water)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_CHOCOLATE", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 		TActivate("MsgPlayerWaterIfUseItem")
 
 		local color_w = ""
@@ -3920,7 +3920,7 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "-", water)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_CARTON", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 		TActivate("MsgPlayerWaterIfUseItem")
 
 		local color_w = ""
@@ -3934,7 +3934,7 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "-", water)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_CAN1", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 		TActivate("MsgPlayerWaterIfUseItem")
 
 		local color_w = ""
@@ -3948,7 +3948,7 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "-", water)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_CAN2", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 		TActivate("MsgPlayerWaterIfUseItem")
 
 		local color_w = ""
@@ -3962,7 +3962,7 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "-", water)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_CAN2", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 		TActivate("MsgPlayerWaterIfUseItem")
 
 		local color_w = ""
@@ -3976,7 +3976,7 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "-", water)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_CAN2", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 		TActivate("MsgPlayerWaterIfUseItem")
 
 		local color_w = ""
@@ -3990,7 +3990,7 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "-", water)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_CAN2", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 		TActivate("MsgPlayerWaterIfUseItem")
 
 		local color_w = ""
@@ -4005,7 +4005,7 @@ function UseFoodItems(item)
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "+", water)
 		AddFadingMsgByStrIdFormatted("fm_use_food1", item, "+"..energy, ""..GetVar("PlayerEnergy").AsInt, "+"..water, ""..GetVar("PlayerWater").AsInt)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_SAUSAGE", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 	elseif item == "item_peas" then
 		local energy, water = 35, 5
 		if GetVar("PlayerEnergy").AsFloat + energy >= 100 then energy = 100 - GetVar("PlayerEnergy").AsInt end
@@ -4014,7 +4014,7 @@ function UseFoodItems(item)
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "+", water)
 		AddFadingMsgByStrIdFormatted("fm_use_food1", item, "+"..energy, ""..GetVar("PlayerEnergy").AsInt, "+"..water, ""..GetVar("PlayerWater").AsInt)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_CAN2", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 	elseif item == "item_meat" then
 		local energy, water = 50, 5
 		if GetVar("PlayerEnergy").AsFloat + energy >= 100 then energy = 100 - GetVar("PlayerEnergy").AsInt end
@@ -4022,7 +4022,7 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "-", water)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_MEAT", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 		TActivate("MsgPlayerWaterIfUseItem")
 
 		local color_w = ""
@@ -4036,7 +4036,7 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "-", water)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_NOODLES", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 		TActivate("MsgPlayerWaterIfUseItem")
 
 		local color_w = ""
@@ -4049,14 +4049,14 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddFadingMsgByStrIdFormatted("fm_use_food2", item, "+"..energy, ""..GetVar("PlayerEnergy").AsInt)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_CAN2", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 	elseif item == "item_usec_rations" or item == "item_bear_rations" then
 		local energy = 70
 		if GetVar("PlayerEnergy").AsFloat + energy >= 100 then energy = 100 - GetVar("PlayerEnergy").AsInt end
 
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddFadingMsgByStrIdFormatted("fm_use_food2", item, "+"..energy, ""..GetVar("PlayerEnergy").AsInt)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_RATIONS", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
 		SetVar("PlayerEnergyTime", GetVar("PlayerEnergyTime").AsInt + 1)
 		if 10 >= GetVar("PlayerEnergyTime").AsFloat then SetVar("ItemActive_"..item, GetVar("ItemActive_"..item).AsInt + 1) end
@@ -4075,7 +4075,7 @@ function UseFoodItems(item)
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "+", water)
 		AddFadingMsgByStrIdFormatted("fm_use_food1", item, "+"..energy, ""..GetVar("PlayerEnergy").AsInt, "+"..water, ""..GetVar("PlayerWater").AsInt)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_CAN2", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 	elseif item == "item_apocola" then
 		local energy, water = 5, 20
 		if GetVar("PlayerEnergy").AsFloat + energy >= 100 then energy = 100 - GetVar("PlayerEnergy").AsInt end
@@ -4084,7 +4084,7 @@ function UseFoodItems(item)
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "+", water)
 		AddFadingMsgByStrIdFormatted("fm_use_food1", item, "+"..energy, ""..GetVar("PlayerEnergy").AsInt, "+"..water, ""..GetVar("PlayerWater").AsInt)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_SODA_CAN", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
 		SetVar("PlayerEnergyTime", GetVar("PlayerEnergyTime").AsFloat + 0.25)
 		if 10 >= GetVar("PlayerEnergyTime").AsFloat then SetVar("ItemActive_"..item, GetVar("ItemActive_"..item).AsInt + 1) end
@@ -4105,7 +4105,7 @@ function UseFoodItems(item)
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "+", water)
 		AddFadingMsgByStrIdFormatted("fm_use_food1", item, "+"..energy, ""..GetVar("PlayerEnergy").AsInt, "+"..water, ""..GetVar("PlayerWater").AsInt)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_SODA_CAN", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
 		SetVar("PlayerEnergyTime", GetVar("PlayerEnergyTime").AsFloat + 1)
 		if 10 >= GetVar("PlayerEnergyTime").AsFloat then SetVar("ItemActive_"..item, GetVar("ItemActive_"..item).AsInt + 1) end
@@ -4137,7 +4137,7 @@ function UseFoodItems(item)
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "+", water)
 		AddFadingMsgByStrIdFormatted("fm_use_food1", item, "+"..energy, ""..GetVar("PlayerEnergy").AsInt, "+"..water, ""..GetVar("PlayerWater").AsInt)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_JUICE", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
 		if 5 > GetVar("PlayerWaterTime").AsFloat then TActivate("RestorePlayerWaterTime1") end
 	elseif item == "item_water_bottle" then
@@ -4146,7 +4146,7 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("water", "+", water)
 		AddFadingMsgByStrIdFormatted("fm_use_food3", item, "+"..water, ""..GetVar("PlayerWater").AsInt)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_WATER_BOTTLE", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
 		if 5 > GetVar("PlayerWaterTime").AsFloat then TActivate("RestorePlayerWaterTime1") end
 	elseif item == "item_kvas" then
@@ -4157,7 +4157,7 @@ function UseFoodItems(item)
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "+", water)
 		AddFadingMsgByStrIdFormatted("fm_use_food1", item, "+"..energy, ""..GetVar("PlayerEnergy").AsInt, "+"..water, ""..GetVar("PlayerWater").AsInt)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_GAZ_BOTTLE", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
 		if 5 > GetVar("PlayerWaterTime").AsFloat then TActivate("RestorePlayerWaterTime1") end
 	elseif item == "item_water_metal_bottle" then
@@ -4168,7 +4168,7 @@ function UseFoodItems(item)
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "+", water)
 		AddFadingMsgByStrIdFormatted("fm_use_food1", item, "+"..energy, ""..GetVar("PlayerEnergy").AsInt, "+"..water, ""..GetVar("PlayerWater").AsInt)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_WATER_METAL_BOTTLE", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
 		if 5 > GetVar("PlayerWaterTime").AsFloat then TActivate("RestorePlayerWaterTime1") end
 	elseif item == "item_cookies" then
@@ -4178,7 +4178,7 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "-", water)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_CARTON", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 		TActivate("MsgPlayerWaterIfUseItem")
 
 		local color_w = ""
@@ -4192,7 +4192,7 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "-", water)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_KEQPOTATO", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
 		SetVar("PlayerWaterTime", GetVar("PlayerWaterTime").AsFloat - 0.2)
 		if GetVar("PlayerWaterTime").AsFloat >= 2 then SetVar("ItemActive_"..item, GetVar("ItemActive_"..item).AsInt + 1) end
@@ -4218,7 +4218,7 @@ function UseFoodItems(item)
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "+", water)
 		AddFadingMsgByStrIdFormatted("fm_use_food1", item, "+"..energy, ""..GetVar("PlayerEnergy").AsInt, "+"..water, ""..GetVar("PlayerWater").AsInt)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_WATER_CANISTER", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
 		SetVar("PlayerWaterTime", GetVar("PlayerWaterTime").AsFloat + 1.5)
 		if 10 >= GetVar("PlayerWaterTime").AsFloat then SetVar("ItemActive_"..item, GetVar("ItemActive_"..item).AsInt + 1) end
@@ -4242,7 +4242,7 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "+", water)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_BEER", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
 		SetVar("PlayerIntoxic", GetVar("PlayerIntoxic").AsInt + intoxic)
 		if getObj("PlayerIntoxicationCount"):IsActivated() == 0 then TActivate("PlayerIntoxicationCount") end
@@ -4257,7 +4257,7 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "-", water)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_ALCOHOL", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
 		SetVar("PlayerIntoxic", GetVar("PlayerIntoxic").AsInt + intoxic)
 		if getObj("PlayerIntoxicationCount"):IsActivated() == 0 then TActivate("PlayerIntoxicationCount") end
@@ -4292,7 +4292,7 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("energy", "-", energy)
 		AddEnergyAndWaterToPlayer("water", "-", water)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_ALCOHOL", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
 		SetVar("PlayerIntoxic", GetVar("PlayerIntoxic").AsInt + intoxic)
 		if getObj("PlayerIntoxicationCount"):IsActivated() == 0 then TActivate("PlayerIntoxicationCount") end
@@ -4330,7 +4330,7 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "-", water)
-		--CreateEffectInsertedInRemove("", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_ALCOHOL", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
 		SetVar("PlayerIntoxic", GetVar("PlayerIntoxic").AsInt + intoxic)
 		if getObj("PlayerIntoxicationCount"):IsActivated() == 0 then TActivate("PlayerIntoxicationCount") end

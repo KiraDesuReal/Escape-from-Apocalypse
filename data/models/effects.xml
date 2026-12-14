@@ -62,12 +62,16 @@
 		<Node name="Sound3" class="SgSoundSourceNode" id="S_USE_CARTON" looped="0"/>
 	</Node>
 
+	<Node name="ET_S_USE_CHOCOLATE_BAR" class="SgNode">
+		<Node name="Sound3" class="SgSoundSourceNode" id="S_USE_CHOCOLATE_BAR" looped="0"/>
+	</Node>
+
 	<Node name="ET_S_USE_CHOCOLATE" class="SgNode">
 		<Node name="Sound3" class="SgSoundSourceNode" id="S_USE_CHOCOLATE" looped="0"/>
 	</Node>
 
-	<Node name="ET_S_USE_CHOCOLATE_BAR" class="SgNode">
-		<Node name="Sound3" class="SgSoundSourceNode" id="S_USE_CHOCOLATE_BAR" looped="0"/>
+	<Node name="ET_S_USE_COKKIES" class="SgNode">
+		<Node name="Sound3" class="SgSoundSourceNode" id="S_USE_COOKIES" looped="0"/>
 	</Node>
 
 	<Node name="ET_S_USE_CRACKERS" class="SgNode">

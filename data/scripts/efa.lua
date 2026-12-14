@@ -4178,7 +4178,7 @@ function UseFoodItems(item)
 
 		AddEnergyAndWaterToPlayer("energy", "+", energy)
 		AddEnergyAndWaterToPlayer("water", "-", water)
-		CreateEffectInsertedInRemove("ET_S_USE_CARTON", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
+		CreateEffectInsertedInRemove("ET_S_USE_COOKIES", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 		TActivate("MsgPlayerWaterIfUseItem")
 
 		local color_w = ""

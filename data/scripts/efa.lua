@@ -4059,8 +4059,8 @@ function UseFoodItems(item)
 		CreateEffectInsertedInRemove("ET_S_USE_RATIONS", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
 		SetVar("PlayerEnergyTime", GetVar("PlayerEnergyTime").AsInt + 1)
-		if 10 >= GetVar("PlayerEnergyTime").AsFloat then SetVar("ItemActive_"..item, GetVar("ItemActive_"..item).AsInt + 1) end
-		if GetVar("PlayerEnergyTime").AsInt > 10 then SetVar("PlayerEnergyTime", 10) end
+		if 11 >= GetVar("PlayerEnergyTime").AsFloat then SetVar("ItemActive_"..item, GetVar("ItemActive_"..item).AsInt + 1) end
+		if GetVar("PlayerEnergyTime").AsInt > 11 then SetVar("PlayerEnergyTime", 11) end
 		AddTimeoutToTrigger("AddEnergyToPlayer", GetVar("PlayerEnergyTime").AsInt)
 
 		if GetVar("ItemActive_"..item).AsInt > 0 then
@@ -4087,8 +4087,8 @@ function UseFoodItems(item)
 		CreateEffectInsertedInRemove("ET_S_USE_SODA_CAN", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
 		SetVar("PlayerEnergyTime", GetVar("PlayerEnergyTime").AsFloat + 0.25)
-		if 10 >= GetVar("PlayerEnergyTime").AsFloat then SetVar("ItemActive_"..item, GetVar("ItemActive_"..item).AsInt + 1) end
-		if GetVar("PlayerEnergyTime").AsFloat > 10 then SetVar("PlayerEnergyTime", 10) end
+		if 11 >= GetVar("PlayerEnergyTime").AsFloat then SetVar("ItemActive_"..item, GetVar("ItemActive_"..item).AsInt + 1) end
+		if GetVar("PlayerEnergyTime").AsFloat > 11 then SetVar("PlayerEnergyTime", 11) end
 		AddTimeoutToTrigger("AddEnergyToPlayer", GetVar("PlayerEnergyTime").AsFloat)
 
 		if GetVar("ItemActive_"..item).AsInt > 0 then
@@ -4096,7 +4096,7 @@ function UseFoodItems(item)
 			TActivate("RestoreEffectFrom_"..item)
 		end
 
-		if 5 > GetVar("PlayerWaterTime").AsFloat then TActivate("RestorePlayerWaterTime1") end
+		if 6 > GetVar("PlayerWaterTime").AsFloat then TActivate("RestorePlayerWaterTime1") end
 	elseif item == "item_energycan" then
 		local energy, water = 10, 20
 		if GetVar("PlayerEnergy").AsFloat + energy >= 100 then energy = 100 - GetVar("PlayerEnergy").AsInt end
@@ -4108,8 +4108,8 @@ function UseFoodItems(item)
 		CreateEffectInsertedInRemove("ET_S_USE_SODA_CAN", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
 		SetVar("PlayerEnergyTime", GetVar("PlayerEnergyTime").AsFloat + 1)
-		if 10 >= GetVar("PlayerEnergyTime").AsFloat then SetVar("ItemActive_"..item, GetVar("ItemActive_"..item).AsInt + 1) end
-		if GetVar("PlayerEnergyTime").AsFloat > 10 then SetVar("PlayerEnergyTime", 10) end
+		if 11 >= GetVar("PlayerEnergyTime").AsFloat then SetVar("ItemActive_"..item, GetVar("ItemActive_"..item).AsInt + 1) end
+		if GetVar("PlayerEnergyTime").AsFloat > 11 then SetVar("PlayerEnergyTime", 11) end
 		AddTimeoutToTrigger("AddEnergyToPlayer", GetVar("PlayerEnergyTime").AsFloat)
 		
 		if GetVar("PlayerVehicleTrotleProcent_item_energycan").AsInt == 0 and GetVar("PlayerVehicleSpeedProcent_item_energycan").AsInt == 0 then
@@ -4139,7 +4139,7 @@ function UseFoodItems(item)
 		AddFadingMsgByStrIdFormatted("fm_use_food1", item, "+"..energy, ""..GetVar("PlayerEnergy").AsInt, "+"..water, ""..GetVar("PlayerWater").AsInt)
 		CreateEffectInsertedInRemove("ET_S_USE_JUICE", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
-		if 5 > GetVar("PlayerWaterTime").AsFloat then TActivate("RestorePlayerWaterTime1") end
+		if 6 > GetVar("PlayerWaterTime").AsFloat then TActivate("RestorePlayerWaterTime1") end
 	elseif item == "item_water_bottle" then
 		local water = 60
 		if GetVar("PlayerWater").AsFloat + water >= 100 then water = 100 - GetVar("PlayerWater").AsInt end
@@ -4148,7 +4148,7 @@ function UseFoodItems(item)
 		AddFadingMsgByStrIdFormatted("fm_use_food3", item, "+"..water, ""..GetVar("PlayerWater").AsInt)
 		CreateEffectInsertedInRemove("ET_S_USE_WATER_BOTTLE", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
-		if 5 > GetVar("PlayerWaterTime").AsFloat then TActivate("RestorePlayerWaterTime1") end
+		if 6 > GetVar("PlayerWaterTime").AsFloat then TActivate("RestorePlayerWaterTime1") end
 	elseif item == "item_kvas" then
 		local energy, water = 10, 60
 		if GetVar("PlayerEnergy").AsFloat + energy >= 100 then energy = 100 - GetVar("PlayerEnergy").AsInt end
@@ -4159,7 +4159,7 @@ function UseFoodItems(item)
 		AddFadingMsgByStrIdFormatted("fm_use_food1", item, "+"..energy, ""..GetVar("PlayerEnergy").AsInt, "+"..water, ""..GetVar("PlayerWater").AsInt)
 		CreateEffectInsertedInRemove("ET_S_USE_GAZ_BOTTLE", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
-		if 5 > GetVar("PlayerWaterTime").AsFloat then TActivate("RestorePlayerWaterTime1") end
+		if 6 > GetVar("PlayerWaterTime").AsFloat then TActivate("RestorePlayerWaterTime1") end
 	elseif item == "item_water_metal_bottle" then
 		local energy, water = 10, 100
 		if GetVar("PlayerEnergy").AsFloat + energy >= 100 then energy = 100 - GetVar("PlayerEnergy").AsInt end
@@ -4170,7 +4170,7 @@ function UseFoodItems(item)
 		AddFadingMsgByStrIdFormatted("fm_use_food1", item, "+"..energy, ""..GetVar("PlayerEnergy").AsInt, "+"..water, ""..GetVar("PlayerWater").AsInt)
 		CreateEffectInsertedInRemove("ET_S_USE_WATER_METAL_BOTTLE", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
-		if 5 > GetVar("PlayerWaterTime").AsFloat then TActivate("RestorePlayerWaterTime1") end
+		if 6 > GetVar("PlayerWaterTime").AsFloat then TActivate("RestorePlayerWaterTime1") end
 	elseif item == "item_cookies" then
 		local energy, water = 20, 5
 		if GetVar("PlayerEnergy").AsFloat + energy >= 100 then energy = 100 - GetVar("PlayerEnergy").AsInt end
@@ -4220,9 +4220,15 @@ function UseFoodItems(item)
 		AddFadingMsgByStrIdFormatted("fm_use_food1", item, "+"..energy, ""..GetVar("PlayerEnergy").AsInt, "+"..water, ""..GetVar("PlayerWater").AsInt)
 		CreateEffectInsertedInRemove("ET_S_USE_WATER_CANISTER", GetPlayerVehicle():GetPosition(), Quaternion(0, 0, 0, 1), true)
 
+		if 6 > GetVar("PlayerWaterTime").AsFloat then 
+			SetVar("PlayerWaterTime", 6)
+			AddTimeoutToTrigger("AddWaterToPlayer", 6)
+			TActivate("RestorePlayerWaterTime2")
+		end
+
 		SetVar("PlayerWaterTime", GetVar("PlayerWaterTime").AsFloat + 1.5)
 		if 10 >= GetVar("PlayerWaterTime").AsFloat then SetVar("ItemActive_"..item, GetVar("ItemActive_"..item).AsInt + 1) end
-		if GetVar("PlayerWaterTime").AsFloat > 10 then SetVar("PlayerWaterTime", 10) end
+		if GetVar("PlayerWaterTime").AsFloat > 11 then SetVar("PlayerWaterTime", 11) end
 		AddTimeoutToTrigger("AddWaterToPlayer", GetVar("PlayerWaterTime").AsFloat)
 
 		TDeactivate("RegenerateHpFrom_"..item)

@@ -672,6 +672,13 @@
 		trans="0" />
 
 	<model
+		id="farm_1_2"
+		file="data\models\buildings\region5\farm\farm_1_2.gam"
+		shadow="1"
+		windwavy="0"
+		trans="0" />
+
+	<model
 		id="firewood_1"
 		file="data\models\buildings\region5\firewood\firewood_1.gam"
 		shadow="1"
@@ -17785,6 +17792,14 @@
 				restartOnAnimationChange="0"
 				ImmediateRemove="0" />
 		</action>
+	</model>
+
+	<model
+		id="brdm2CabFake"
+		shadow="1"
+		shadowVolume="1"
+		windwavy="0"
+		file="data\models\vehicles_efa\brdm-2\cabin.gam">
 	</model>
 
 	<model

@@ -345,8 +345,8 @@
 
 			TActivate("ItemsUse")
 
-			SetVar("PlayerEnergyTime", 5)
-			SetVar("PlayerWaterTime", 5)
+			SetVar("PlayerEnergyTime", 6)
+			SetVar("PlayerWaterTime", 6)
 			SetVar("PlayerIntoxic", 0)
 			SetVar("PlayerIntoxicLvl", 0)
 
@@ -4900,14 +4900,22 @@
 	<trigger Name="RestorePlayerWaterTime1" active="0">
 		<event 	timeout="0" eventid="GE_TIME_PERIOD" />
 		<script>
+			TActivate("RestorePlayerWaterTime2")
+			SetVar("PlayerWaterTime", 6)
+			AddTimeoutToTrigger("AddWaterToPlayer", 6)
+			trigger:Deactivate() 
+		</script>
+	</trigger>
+
+	<trigger Name="RestorePlayerWaterTime2" active="0">
+		<event 	timeout="0" eventid="GE_TIME_PERIOD" />
+		<script>
 			TDeactivate("RestoreEffectFrom_item_ebelya")
 			TDeactivate("RestoreEffectFrom_item_kirieshki")
 			TDeactivate("RestoreEffectFrom_item_keqpotato")
 			SetVar("ItemActive_item_ebelya", 0)
 			SetVar("ItemActive_item_kirieshki", 0)
 			SetVar("ItemActive_item_keqpotato", 0)
-			SetVar("PlayerWaterTime", 5)
-			AddTimeoutToTrigger("AddWaterToPlayer", 5)
 			trigger:Deactivate() 
 		</script>
 	</trigger>
@@ -4950,8 +4958,8 @@
 			TDeactivate("RestoreEffectFrom_item_usec_ration")
 			SetVar("ItemActive_item_usec_rations", 0)
 
-			SetVar("PlayerEnergyTime", 5)
-			AddTimeoutToTrigger("AddEnergyToPlayer", 5)
+			SetVar("PlayerEnergyTime", 6)
+			AddTimeoutToTrigger("AddEnergyToPlayer", 6)
 		
 			TActivate("RestorePlayerWaterTime1")
 			trigger:Deactivate() 
